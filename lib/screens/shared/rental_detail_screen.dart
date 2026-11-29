@@ -9,10 +9,11 @@ import '../../state/app_scope.dart';
 import '../../widgets/app_buttons.dart';
 import '../../widgets/app_snack.dart';
 import '../../widgets/caku_app_bar.dart';
-import '../../widgets/confirm_dialog.dart'; 
+import '../../widgets/confirm_dialog.dart';
 import '../../widgets/form_widgets.dart';
 import '../../widgets/item_image.dart';
 import '../../widgets/layout.dart';
+import '../../widgets/reject_rental_dialog.dart';
 import '../../widgets/return_rental_dialog.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_badge.dart';
@@ -68,6 +69,7 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
     required String message,
     required String confirmLabel,
     bool destructive = false,
+    String? rejectionReason,
   }) async {
     final confirmed = await showConfirmDialog(
       context,
@@ -82,7 +84,11 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
     try {
       final updated = await AppScope.read(
         context,
-      ).rentals.updateStatus(widget.rentalId, next);
+      ).rentals.updateStatus(
+        widget.rentalId,
+        next,
+        rejectionReason: rejectionReason,
+      );
       if (!mounted) return;
       setState(() => _rental = updated);
       AppSnack.success(context, 'Status pesanan diperbarui.');
@@ -98,6 +104,21 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _rejectRental() async {
+    final reason = await showRejectRentalDialog(context);
+    if (reason == null || !mounted) return;
+    await _changeStatus(
+      RentalStatus.rejected,
+      title: 'Tolak pengajuan?',
+      message:
+          'Pengajuan akan ditandai ditolak dengan alasan "$reason". '
+          'Tindakan ini tidak dapat dibatalkan.',
+      confirmLabel: 'Tolak',
+      destructive: true,
+      rejectionReason: reason,
+    );
   }
 
   Future<void> _cancel() async {
@@ -279,15 +300,7 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
                     'disetujui.',
                 confirmLabel: 'Setujui',
               ),
-              onReject: () => _changeStatus(
-                RentalStatus.rejected,
-                title: 'Tolak pengajuan?',
-                message:
-                    'Pengajuan akan ditandai ditolak. Tindakan ini tidak dapat '
-                    'dibatalkan.',
-                confirmLabel: 'Tolak',
-                destructive: true,
-              ),
+              onReject: _rejectRental,
               onStart: () => _changeStatus(
                 RentalStatus.ongoing,
                 title: 'Mulai masa sewa?',
@@ -354,6 +367,20 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
                     ],
                   ],
                 ),
+                if (rental.status == RentalStatus.rejected &&
+                    (rental.rejectionReason ?? '').trim().isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  SummaryCard(
+                    title: 'Alasan penolakan',
+                    children: [
+                      InlineNotice(
+                        tone: NoticeTone.error,
+                        icon: Icons.info_outline_rounded,
+                        message: rental.rejectionReason!,
+                      ),
+                    ],
+                  ),
+                ],
                 if (!isAdmin &&
                     rental.status == RentalStatus.awaitingPayment &&
                     rental.qrCodePayload != null) ...[

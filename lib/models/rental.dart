@@ -161,6 +161,7 @@ class ReturnRentalResult extends Rental {
     required super.status,
     required super.kondisiPengembalian,
     required super.catatanPengembalian,
+    super.rejectionReason,
     required super.jumlahItem,
     required super.totalSewa,
     required super.hariTerlambat,
@@ -197,6 +198,7 @@ class ReturnRentalResult extends Rental {
       status: rental.status,
       kondisiPengembalian: rental.kondisiPengembalian,
       catatanPengembalian: rental.catatanPengembalian,
+      rejectionReason: rental.rejectionReason,
       jumlahItem: rental.jumlahItem,
       totalSewa: rental.totalSewa,
       hariTerlambat: rental.hariTerlambat,
@@ -232,6 +234,7 @@ class Rental {
     required this.status,
     required this.kondisiPengembalian,
     required this.catatanPengembalian,
+    this.rejectionReason,
     required this.jumlahItem,
     required this.totalSewa,
     required this.hariTerlambat,
@@ -258,6 +261,7 @@ class Rental {
   final RentalStatus status;
   final String? kondisiPengembalian;
   final String? catatanPengembalian;
+  final String? rejectionReason;
   final int jumlahItem;
   final double totalSewa;
   final int hariTerlambat;
@@ -297,6 +301,7 @@ class Rental {
        status: RentalStatus.fromApi(json['status']),
       kondisiPengembalian: Json.asStringOrNull(json['kondisi_pengembalian']),
       catatanPengembalian: Json.asStringOrNull(json['catatan_pengembalian']),
+      rejectionReason: Json.asStringOrNull(json['rejection_reason']),
       jumlahItem: Json.asInt(json['jumlah_item']),
       totalSewa: double.tryParse(Json.asString(json['total_sewa'], '0')) ?? 0,
       hariTerlambat: Json.asInt(json['hari_terlambat']),

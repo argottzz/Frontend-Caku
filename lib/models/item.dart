@@ -44,4 +44,19 @@ class Item {
       originalPrice: double.tryParse(Json.asString(json['original_price'], '')),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id_items': id,
+      'id_kategori': idKategori,
+      'nama_kategori': namaKategori,
+      'nama_item': nama,
+      'deskripsi': deskripsi,
+      'image_url': imageUrl,
+      'stok': stok,
+      'harga_sewa_harian': hargaSewaHarian,
+      'denda_harian': dendaHarian,
+      'original_price': originalPrice,
+    };
+  }
 }

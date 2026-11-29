@@ -78,10 +78,19 @@ class RentalService {
     return response.message;
   }
 
-  Future<Rental> updateStatus(int id, RentalStatus status) async {
+  Future<Rental> updateStatus(
+    int id,
+    RentalStatus status, {
+    String? rejectionReason,
+  }) async {
     final response = await _client.patch(
       '/rentals/$id/status',
-      body: {'status': status.apiValue},
+      body: {
+        'status': status.apiValue,
+        if (status == RentalStatus.rejected &&
+            (rejectionReason ?? '').trim().isNotEmpty)
+          'rejection_reason': rejectionReason!.trim(),
+      },
     );
     return Rental.fromJson(response.dataMap);
   }
