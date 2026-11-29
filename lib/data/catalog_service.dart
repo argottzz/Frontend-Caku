@@ -19,19 +19,26 @@ class CatalogService {
     return response.dataList.map(Category.fromJson).toList(growable: false);
   }
 
-  Future<Category> createCategory({required String nama}) async {
-    final response = await _client.post('/categories', body: {'nama': nama});
+  Future<Category> createCategory({
+    required String nama,
+    String iconName = 'inventory',
+  }) async {
+    final response = await _client.post(
+      '/categories',
+      body: {'nama': nama, 'icon_name': iconName},
+    );
     return Category.fromJson(response.dataMap);
   }
 
   Future<Category> updateCategory({
     required int id,
-    required String nama,
+    String? nama,
+    String? iconName,
   }) async {
-    final response = await _client.patch(
-      '/categories/$id',
-      body: {'nama': nama},
-    );
+    final body = <String, dynamic>{};
+    if (nama != null) body['nama'] = nama;
+    if (iconName != null) body['icon_name'] = iconName;
+    final response = await _client.patch('/categories/$id', body: body);
     return Category.fromJson(response.dataMap);
   }
 

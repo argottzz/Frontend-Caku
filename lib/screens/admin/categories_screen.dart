@@ -63,11 +63,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 
   Future<void> _openForm({Category? category}) async {
-    final nama = await showDialog<String>(
+    final result = await showDialog<({String nama, String iconName})>(
       context: context,
       builder: (_) => _CategoryFormDialog(category: category),
     );
-    if (nama == null || !mounted) return;
+    if (result == null || !mounted) return;
 
     final isEdit = category != null;
 
@@ -76,9 +76,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     try {
       final catalog = AppScope.read(context).catalog;
       if (isEdit) {
-        await catalog.updateCategory(id: category.id, nama: nama);
+        await catalog.updateCategory(
+          id: category.id,
+          nama: result.nama,
+          iconName: result.iconName,
+        );
       } else {
-        await catalog.createCategory(nama: nama);
+        await catalog.createCategory(nama: result.nama, iconName: result.iconName);
       }
 
       if (!mounted) return;
@@ -280,7 +284,7 @@ class _CategoryRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Icon(
-              categoryIconFor(category.nama),
+              iconDataForName(category.iconName),
               size: 20,
               color: AppColors.moss,
             ),
@@ -328,6 +332,7 @@ class _CategoryFormDialog extends StatefulWidget {
 class _CategoryFormDialogState extends State<_CategoryFormDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _namaController;
+  String _selectedIcon = 'inventory';
 
   bool get _isEdit => widget.category != null;
 
@@ -335,6 +340,7 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
   void initState() {
     super.initState();
     _namaController = TextEditingController(text: widget.category?.nama ?? '');
+    _selectedIcon = widget.category?.iconName ?? 'inventory';
   }
 
   @override
@@ -345,7 +351,10 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
-    Navigator.pop(context, _namaController.text.trim());
+    Navigator.pop(
+      context,
+      (nama: _namaController.text.trim(), iconName: _selectedIcon),
+    );
   }
 
   @override
@@ -354,27 +363,75 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
       title: Text(_isEdit ? 'Ubah nama kategori' : 'Tambah kategori'),
       content: Form(
         key: _formKey,
-        child: TextFormField(
-          controller: _namaController,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.done,
-          maxLength: 100,
-          decoration: const InputDecoration(
-            labelText: 'Nama kategori',
-            hintText: 'Contoh: Peralatan Memasak',
-          ),
-          validator: (value) {
-            final text = value?.trim() ?? '';
-            if (text.isEmpty) return 'Nama kategori wajib diisi.';
-            if (text.length > 100) {
-              return 'Nama kategori maksimal 100 karakter.';
-            }
-            return null;
-          },
-          onFieldSubmitted: (_) => _submit(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: _namaController,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.done,
+              maxLength: 100,
+              decoration: const InputDecoration(
+                labelText: 'Nama kategori',
+                hintText: 'Contoh: Peralatan Memasak',
+              ),
+              validator: (value) {
+                final text = value?.trim() ?? '';
+                if (text.isEmpty) return 'Nama kategori wajib diisi.';
+                if (text.length > 100) {
+                  return 'Nama kategori maksimal 100 karakter.';
+                }
+                return null;
+              },
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              'Ikon kategori',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            for (final entry in availableCategoryIcons)
+              InkWell(
+                onTap: () => setState(() => _selectedIcon = entry.name),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: _selectedIcon == entry.name
+                        ? AppColors.moss
+                        : AppColors.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    border: Border.all(
+                      color: _selectedIcon == entry.name
+                          ? AppColors.moss
+                          : AppColors.border,
+                    ),
+                  ),
+                  child: Icon(
+                    entry.icon,
+                    size: 22,
+                    color: _selectedIcon == entry.name
+                        ? AppColors.white
+                        : AppColors.forest,
+                  ),
+                ),
+              ),
+          ],
         ),
-      ),
+      ],
+    ),
+    ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
