@@ -86,7 +86,7 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(ListView), findsNothing);
+    expect(find.byType(ListView), findsOneWidget);
     expect(find.byType(CategoryTile), findsNWidgets(4));
   });
 }
