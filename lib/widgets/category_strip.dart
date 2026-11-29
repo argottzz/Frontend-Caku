@@ -30,8 +30,8 @@ class CategoryStrip extends StatelessWidget {
       ),
       for (final category in categories)
         CategoryTile(
-          label: categoryShortLabel(category.nama),
-          icon: iconDataForName(category.iconName),
+          label: category.iconData.label,
+          icon: category.iconData.icon,
           selected: selectedId == category.id,
           onTap: () => onSelect(category.id),
         ),
@@ -42,18 +42,23 @@ class CategoryStrip extends StatelessWidget {
         // Tampilkan 5,5 item per layar agar item ke-6 mengintip sebagai
         // isyarat bahwa daftar bisa digeser.
         final tileWidth = constraints.maxWidth / 5.5;
+        // Tinggi dipatok ke isi ubin: chip 44 + jarak 8 + label dua baris 11px.
+        // Sebelumnya 104px, menyisakan ruang kosong di atas strip sehingga tepi
+        // atasnya tidak sejajar dengan kolom pencarian di atasnya.
+        const stripHeight = 44.0 + AppSpacing.sm + 28.0;
 
         return SizedBox(
-          height: 104,
+          height: stripHeight,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: padding.add(const EdgeInsets.only(right: 16)),
+            // Padding dipakai apa adanya di kedua ujung. Menambah ruang ekstra
+            // di kanan membuat ubin terakhir berhenti jauh dari tepi, sehingga
+            // jarak kanan tidak lagi sama dengan jarak kiri saat digeser habis.
+            padding: padding,
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
-            itemBuilder: (context, index) => SizedBox(
-              width: tileWidth,
-              child: items[index],
-            ),
+            itemBuilder: (context, index) =>
+                SizedBox(width: tileWidth, child: items[index]),
           ),
         );
       },
@@ -71,7 +76,9 @@ IconData categoryIconFor(String nama) {
   if (n.contains('lampu') || n.contains('senter')) {
     return Icons.lightbulb_outline_rounded;
   }
-  if (n.contains('listrik')) return Icons.bolt_outlined;
+  if (n.contains('listrik') || n.contains('daya')) {
+    return Icons.bolt_outlined;
+  }
   if (n.contains('matras')) return Icons.bed_outlined;
   if (n.contains('tidur') || n.contains('sleeping')) {
     return Icons.airline_seat_flat_outlined;
@@ -113,50 +120,80 @@ IconData iconDataForName(String? name) {
   switch (name) {
     case 'tent':
       return Icons.change_history_rounded;
-    case 'backpack':
-      return Icons.backpack_outlined;
-    case 'fire':
-      return Icons.local_fire_department_outlined;
-    case 'light':
-      return Icons.lightbulb_outline_rounded;
     case 'bed':
       return Icons.bed_outlined;
-    case 'sleep':
-      return Icons.airline_seat_flat_outlined;
     case 'cook':
       return Icons.restaurant_outlined;
-    case 'chair':
-      return Icons.chair_outlined;
-    case 'table':
-      return Icons.table_restaurant_outlined;
+    case 'utensils':
+      return Icons.restaurant_menu_rounded;
+    case 'fire':
+      return Icons.bolt_rounded;
+    case 'flashlight':
+      return Icons.flashlight_on_rounded;
+    case 'backpack':
+      return Icons.backpack_outlined;
     case 'clothes':
       return Icons.checkroom_outlined;
-    case 'shoe':
-      return Icons.directions_walk_rounded;
     case 'water':
       return Icons.water_drop_outlined;
-    default:
+    case 'hiking':
+      return Icons.terrain_rounded;
+    case 'box':
       return Icons.inventory_2_outlined;
+    case 'medical_services':
+      return Icons.medical_services_outlined;
+    case 'grid_view':
+      return Icons.grid_view_rounded;
+    default:
+      return Icons.grid_view_rounded;
   }
 }
-
 const List<({String name, IconData icon, String label})>
-    availableCategoryIcons =
-    <({String name, IconData icon, String label})>[
+availableCategoryIcons = <({String name, IconData icon, String label})>[
   (name: 'tent', icon: Icons.change_history_rounded, label: 'Tenda'),
-  (name: 'backpack', icon: Icons.backpack_outlined, label: 'Tas'),
-  (name: 'fire', icon: Icons.local_fire_department_outlined, label: 'Kompor'),
-  (name: 'light', icon: Icons.lightbulb_outline_rounded, label: 'Lampu'),
-  (name: 'bed', icon: Icons.bed_outlined, label: 'Matras'),
-  (name: 'sleep', icon: Icons.airline_seat_flat_outlined, label: 'Tidur'),
-  (name: 'cook', icon: Icons.restaurant_outlined, label: 'Masak'),
-  (name: 'chair', icon: Icons.chair_outlined, label: 'Kursi'),
-  (name: 'table', icon: Icons.table_restaurant_outlined, label: 'Meja'),
+  (name: 'bed', icon: Icons.bed_outlined, label: 'Perlengkapan Tidur'),
+  (name: 'cook', icon: Icons.restaurant_outlined, label: 'Peralatan Masak'),
+  (name: 'utensils', icon: Icons.restaurant_menu_rounded, label: 'Peralatan Makan'),
+  (name: 'fire', icon: Icons.bolt_rounded, label: 'Api dan Penerangan'),
+  (name: 'flashlight', icon: Icons.flashlight_on_rounded, label: 'Senter'),
+  (name: 'backpack', icon: Icons.backpack_outlined, label: 'Ransel dan Tas'),
   (name: 'clothes', icon: Icons.checkroom_outlined, label: 'Pakaian'),
-  (name: 'shoe', icon: Icons.directions_walk_rounded, label: 'Sepatu'),
-  (name: 'water', icon: Icons.water_drop_outlined, label: 'Air'),
-  (name: 'inventory', icon: Icons.inventory_2_outlined, label: 'Umum'),
+  (name: 'water', icon: Icons.water_drop_outlined, label: 'Air dan Kebersihan'),
+  (name: 'hiking', icon: Icons.terrain_rounded, label: 'Perlengkapan Mendaki'),
+  (name: 'box', icon: Icons.inventory_2_outlined, label: 'Wadah dan Kotak'),
+  (name: 'medical_services', icon: Icons.medical_services_outlined, label: 'Peralatan P3K'),
+  (name: 'grid_view', icon: Icons.grid_view_rounded, label: 'Umum'),
 ];
+
+class CategoryIconData {
+  const CategoryIconData({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+}
+
+extension CategoryIconDataX on Category {
+  /// Ikon dan sebutan pendek untuk chip filter.
+  ///
+  /// Ikon yang tersimpan dari admin hanya dipakai bila nama kategori tidak
+  /// cocok dengan kata kunci mana pun. Contoh nyata: "Perlengkapan Listrik"
+  /// tersimpan dengan `icon_name = fire` sehingga tampil sebagai nyala api;
+  /// nama kategori lebih dapat dipercaya, jadi hasilnya ikon petir.
+  CategoryIconData get iconData {
+    final byName = categoryIconFor(nama);
+    // Prioritaskan ikon yang dipilih admin (icon_name); gunakan pencocokan
+    // kata kunci hanya sebagai fallback untuk kategori lama tanpa ikon.
+    final icon = iconName != 'grid_view'
+        ? iconDataForName(iconName)
+        : (byName == Icons.inventory_2_outlined
+            ? iconDataForName(iconName)
+            : byName);
+    return CategoryIconData(
+      icon: icon,
+      label: categoryShortLabel(nama),
+    );
+  }
+}
 
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
@@ -187,8 +224,8 @@ class CategoryTile extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 52,
-                height: 52,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: selected ? AppColors.moss : AppColors.surface,
                   borderRadius: BorderRadius.circular(AppRadius.md),
@@ -198,7 +235,7 @@ class CategoryTile extends StatelessWidget {
                 ),
                 child: Icon(
                   icon,
-                  size: 24,
+                  size: 22,
                   color: selected ? AppColors.white : AppColors.forest,
                 ),
               ),

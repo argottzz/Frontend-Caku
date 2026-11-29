@@ -19,6 +19,13 @@ class CatalogService {
     return response.dataList.map(Category.fromJson).toList(growable: false);
   }
 
+  Future<List<CategoryIconOption>> categoryIcons() async {
+    final response = await _client.get('/categories/icons');
+    return response.dataList
+        .map(CategoryIconOption.fromJson)
+        .toList(growable: false);
+  }
+
   Future<Category> createCategory({
     required String nama,
     String iconName = 'inventory',
