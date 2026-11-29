@@ -40,24 +40,20 @@ class CategoryStrip extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth - padding.horizontal;
-        final tileWidth = width / items.length;
-        if (tileWidth >= 64) {
-          return Padding(
-            padding: padding,
-            child: Row(
-              children: [for (final item in items) Expanded(child: item)],
-            ),
-          );
-        }
+        // Tampilkan tepat 6 tile per layar; sisanya dapat digeser horizontal.
+        final tileWidth = width / 6;
 
         return SizedBox(
           height: 104,
-          child: ListView(
+          child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: padding,
-            children: [
-              for (final item in items) SizedBox(width: 76, child: item),
-            ],
+            itemCount: items.length,
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
+            itemBuilder: (context, index) => SizedBox(
+              width: tileWidth,
+              child: items[index],
+            ),
           ),
         );
       },
