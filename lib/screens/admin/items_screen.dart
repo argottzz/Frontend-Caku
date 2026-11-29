@@ -19,6 +19,7 @@ import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 import 'categories_screen.dart';
 import 'item_form_screen.dart';
+import '../shared/profile_screen.dart';
 
 class ItemsScreen extends StatefulWidget {
   const ItemsScreen({super.key});
@@ -184,23 +185,31 @@ class _ItemsScreenState extends State<ItemsScreen> {
         showBack: Navigator.of(context).canPop(),
         actions: [
           IconButton(
+            tooltip: 'Tambah barang',
+            onPressed: () => _openForm(),
+            icon: const Icon(Icons.add_rounded, size: 22),
+          ),
+          IconButton(
             tooltip: 'Kelola kategori',
             onPressed: _openCategories,
             icon: const Icon(Icons.category_outlined, size: 22),
           ),
+          IconButton(
+            tooltip: 'Profil',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+            ),
+            icon: const Icon(Icons.person_outline_rounded, size: 22),
+          ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _openForm(),
-        icon: const Icon(Icons.add_rounded),
-        label: const Text('Tambah barang'),
-      ),
+      floatingActionButton: null,
       body: RefreshIndicator(
         onRefresh: _refresh,
         color: AppColors.forest,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(bottom: AppSpacing.bottomClearance),
           children: [
             ResponsiveFrame(
               maxWidth: 960,
