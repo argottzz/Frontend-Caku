@@ -24,6 +24,7 @@ class CategoriesScreen extends StatefulWidget {
 
 class _CategoriesScreenState extends State<CategoriesScreen> {
   List<Category> _categories = const [];
+  List<CategoryIconOption> _icons = const [];
   bool _loading = true;
   bool _saving = false;
   String? _error;
@@ -42,12 +43,20 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     try {
       final loader = widget.loadCategories;
+      final catalog = loader == null ? AppScope.read(context).catalog : null;
       final categories = loader != null
           ? await loader()
-          : await AppScope.read(context).catalog.categories();
+          : await catalog!.categories();
+      List<CategoryIconOption> icons = _icons;
+      if (catalog != null) {
+        try {
+          icons = await catalog.categoryIcons();
+        } catch (_) {}
+      }
       if (!mounted) return;
       setState(() {
         _categories = categories;
+        _icons = icons.isNotEmpty ? icons : _icons;
         _error = null;
       });
     } on ApiException catch (error) {
@@ -65,7 +74,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   Future<void> _openForm({Category? category}) async {
     final result = await showDialog<({String nama, String iconName})>(
       context: context,
-      builder: (_) => _CategoryFormDialog(category: category),
+      builder: (_) => _CategoryFormDialog(category: category, icons: _icons),
     );
     if (result == null || !mounted) return;
 
@@ -284,7 +293,7 @@ class _CategoryRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Icon(
-              iconDataForName(category.iconName),
+              category.iconData.icon,
               size: 20,
               color: AppColors.moss,
             ),
@@ -321,9 +330,10 @@ class _CategoryRow extends StatelessWidget {
 }
 
 class _CategoryFormDialog extends StatefulWidget {
-  const _CategoryFormDialog({this.category});
+  const _CategoryFormDialog({this.category, this.icons = const []});
 
   final Category? category;
+  final List<CategoryIconOption> icons;
 
   @override
   State<_CategoryFormDialog> createState() => _CategoryFormDialogState();
@@ -396,39 +406,53 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: [
-            for (final entry in availableCategoryIcons)
-              InkWell(
-                onTap: () => setState(() => _selectedIcon = entry.name),
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: _selectedIcon == entry.name
-                        ? AppColors.moss
-                        : AppColors.surface,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                    border: Border.all(
-                      color: _selectedIcon == entry.name
-                          ? AppColors.moss
-                          : AppColors.border,
-                    ),
-                  ),
-                  child: Icon(
-                    entry.icon,
-                    size: 22,
-                    color: _selectedIcon == entry.name
-                        ? AppColors.white
-                        : AppColors.forest,
-                  ),
-                ),
-              ),
-          ],
-        ),
+            Builder(
+              builder: (context) {
+                final options = widget.icons.isNotEmpty
+                    ? widget.icons
+                    : availableCategoryIcons
+                        .map(
+                          (e) => CategoryIconOption(name: e.name, label: e.label),
+                        )
+                        .toList();
+                return Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final entry in options)
+                      Tooltip(
+                        message: entry.label,
+                        child: InkWell(
+                          onTap: () => setState(() => _selectedIcon = entry.name),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
+                          child: Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: _selectedIcon == entry.name
+                                  ? AppColors.moss
+                                  : AppColors.surface,
+                              borderRadius: BorderRadius.circular(AppRadius.sm),
+                              border: Border.all(
+                                color: _selectedIcon == entry.name
+                                    ? AppColors.moss
+                                    : AppColors.border,
+                              ),
+                            ),
+                            child: Icon(
+                              iconDataForName(entry.name),
+                              size: 22,
+                              color: _selectedIcon == entry.name
+                                  ? AppColors.white
+                                  : AppColors.forest,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
       ],
     ),
     ),
