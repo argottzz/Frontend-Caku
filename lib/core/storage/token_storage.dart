@@ -86,7 +86,11 @@ class TokenStorage {
         _useMemoryFallback = true;
       }
     }
-    await deleteTokenBackup();
+    try {
+      await deleteTokenBackup().timeout(_timeout);
+    } catch (error) {
+      debugPrint('TokenStorage.clear backup gagal: $error');
+    }
   }
 
   Future<bool> readOnboardingSeen() async {

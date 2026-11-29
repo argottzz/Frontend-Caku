@@ -140,6 +140,34 @@ void main() {
     }
   });
 
+  testWidgets('keluar mengarah ke onboarding tanpa pesan sesi tidak ditemukan', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(const ProfileScreen(loadPendingCount: _noPending)),
+    );
+    await tester.pumpAndSettle();
+
+    final logoutText = find.text('Keluar');
+    await tester.ensureVisible(logoutText);
+    await tester.pumpAndSettle();
+    await tester.tap(logoutText);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
+    // TokenStorage memakai timeout 3 detik per operasi saat plugin penyimpanan
+    // tidak tersedia di lingkungan tes, jadi waktu palsu perlu dimajukan agar
+    // logout() selesai dan navigasi berjalan.
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sesi tidak ditemukan'), findsNothing);
+    expect(find.text('Administrator Caku'), findsNothing);
+    expect(find.text('Lewatkan'), findsOneWidget);
+  });
+
   testWidgets('profil customer tidak menampilkan menu khusus admin', (
     tester,
   ) async {
