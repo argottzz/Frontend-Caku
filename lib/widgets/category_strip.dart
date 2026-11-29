@@ -38,10 +38,9 @@ class CategoryStrip extends StatelessWidget {
     ];
 
     return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth - padding.horizontal;
-        // Tampilkan tepat 6 tile per layar; sisanya dapat digeser horizontal.
-        final tileWidth = width / 6;
+      builder: (context, _) {
+        // Lebar tile tetap 72 px agar label tidak terpotong; sisanya digeser.
+        final tileWidth = 72.0;
 
         return SizedBox(
           height: 104,
