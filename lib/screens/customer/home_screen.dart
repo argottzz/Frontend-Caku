@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _loading = true;
   String? _error;
 
-  final PageController _bannerController = PageController(viewportFraction: 0.9);
+  final PageController _bannerController = PageController(viewportFraction: 1.0);
   Timer? _bannerTimer;
 
   @override
@@ -584,7 +584,7 @@ class _BannerCarousel extends StatelessWidget {
             itemBuilder: (context, index) => GestureDetector(
               onTap: () => onTap(index),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadius.lg),
                   child: Stack(
