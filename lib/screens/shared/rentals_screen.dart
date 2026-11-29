@@ -13,6 +13,7 @@ import '../../widgets/rental_card.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_filter_bar.dart';
 import '../customer/cart_screen.dart';
+import 'profile_screen.dart';
 import 'rental_detail_screen.dart';
 
 class RentalsScreen extends StatefulWidget {
@@ -101,6 +102,12 @@ class _RentalsScreenState extends State<RentalsScreen> {
     ).push(MaterialPageRoute<void>(builder: (_) => const CartScreen()));
   }
 
+  void _openProfile() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ProfileScreen()));
+  }
+
   Future<void> _openDetail(Rental rental) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -117,8 +124,19 @@ class _RentalsScreenState extends State<RentalsScreen> {
       appBar: CakuAppBar(
         title: widget.adminMode ? 'Manajemen Transaksi' : 'Pesanan Saya',
         showBack: widget.adminMode && Navigator.of(context).canPop(),
-        onCartTap: widget.adminMode ? null : _openCart,
-        cartBadge: widget.adminMode ? 0 : CartScope.of(context).totalQuantity,
+        actions: widget.adminMode
+            ? null
+            : [
+                CartButton(
+                  quantity: CartScope.of(context).totalQuantity,
+                  onTap: _openCart,
+                ),
+                IconButton(
+                  tooltip: 'Profil',
+                  onPressed: _openProfile,
+                  icon: const Icon(Icons.person_outline_rounded, size: 22),
+                ),
+              ],
       ),
       body: CustomRefreshIndicator(
         onRefresh: () => _load(reset: true),

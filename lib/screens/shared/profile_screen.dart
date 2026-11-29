@@ -20,8 +20,6 @@ import '../onboarding/onboarding_screen.dart';
 import 'admin_applications_screen.dart';
 import 'change_password_screen.dart';
 
-const String _appVersion = '1.0.0';
-
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.loadPendingCount});
 
@@ -200,8 +198,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   }
                 } on ApiException catch (e) {
                   setDialogState(() => error = e.message);
-                } catch (_) {
-                  setDialogState(() => error = 'Gagal memperbarui profil.');
+                } catch (e) {
+                  debugPrint('Update profil error: $e');
+                  setDialogState(() => error = 'Gagal memperbarui profil: $e');
                 }
               },
               child: const Text('Simpan'),
@@ -521,13 +520,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: AppSpacing.xl),
 
                 _LogoutCard(onTap: () => _logout(context)),
-                const SizedBox(height: AppSpacing.md),
-                Center(
-                  child: Text(
-                    'Versi Aplikasi $_appVersion',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
               ],
             ),
           ),
