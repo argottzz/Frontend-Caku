@@ -124,19 +124,18 @@ class _RentalsScreenState extends State<RentalsScreen> {
       appBar: CakuAppBar(
         title: widget.adminMode ? 'Manajemen Transaksi' : 'Pesanan Saya',
         showBack: widget.adminMode && Navigator.of(context).canPop(),
-        actions: widget.adminMode
-            ? null
-            : [
-                CartButton(
-                  quantity: CartScope.of(context).totalQuantity,
-                  onTap: _openCart,
-                ),
-                IconButton(
-                  tooltip: 'Profil',
-                  onPressed: _openProfile,
-                  icon: const Icon(Icons.person_outline_rounded, size: 22),
-                ),
-              ],
+        actions: [
+          if (!widget.adminMode)
+            CartButton(
+              quantity: CartScope.of(context).totalQuantity,
+              onTap: _openCart,
+            ),
+          IconButton(
+            tooltip: 'Profil',
+            onPressed: _openProfile,
+            icon: const Icon(Icons.person_outline_rounded, size: 22),
+          ),
+        ],
       ),
       body: CustomRefreshIndicator(
         onRefresh: () => _load(reset: true),
@@ -165,7 +164,7 @@ class _RentalsScreenState extends State<RentalsScreen> {
         ),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(bottom: AppSpacing.bottomClearance),
           children: [
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.sm),

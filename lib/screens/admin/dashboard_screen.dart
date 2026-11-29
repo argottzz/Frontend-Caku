@@ -15,6 +15,7 @@ import '../../widgets/rental_card.dart';
 import '../../widgets/state_views.dart';
 
 import '../shared/admin_applications_screen.dart';
+import '../shared/profile_screen.dart';
 import '../shared/rental_detail_screen.dart';
 import '../shared/rentals_screen.dart';
 import 'item_form_screen.dart' show ItemFormScreen;
@@ -75,6 +76,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       appBar: CakuAppBar(
         title: 'Dashboard',
         showBack: Navigator.of(context).canPop(),
+        actions: [
+          IconButton(
+            tooltip: 'Profil',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+            ),
+            icon: const Icon(Icons.person_outline_rounded, size: 22),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -360,7 +370,7 @@ class _DashboardSummaryTabState extends State<DashboardSummaryTab> {
               AppSpacing.lg,
               AppSpacing.sm,
               AppSpacing.lg,
-              AppSpacing.xxl,
+              AppSpacing.bottomClearance,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
