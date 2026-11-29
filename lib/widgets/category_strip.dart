@@ -31,7 +31,7 @@ class CategoryStrip extends StatelessWidget {
       for (final category in categories)
         CategoryTile(
           label: categoryShortLabel(category.nama),
-          icon: categoryIconFor(category.nama),
+          icon: iconDataForName(category.iconName),
           selected: selectedId == category.id,
           onTap: () => onSelect(category.id),
         ),
@@ -108,6 +108,55 @@ String categoryShortLabel(String nama) {
   final parts = nama.trim().split(RegExp(r'\s+'));
   return parts.isEmpty ? nama : parts.first;
 }
+
+IconData iconDataForName(String? name) {
+  switch (name) {
+    case 'tent':
+      return Icons.change_history_rounded;
+    case 'backpack':
+      return Icons.backpack_outlined;
+    case 'fire':
+      return Icons.local_fire_department_outlined;
+    case 'light':
+      return Icons.lightbulb_outline_rounded;
+    case 'bed':
+      return Icons.bed_outlined;
+    case 'sleep':
+      return Icons.airline_seat_flat_outlined;
+    case 'cook':
+      return Icons.restaurant_outlined;
+    case 'chair':
+      return Icons.chair_outlined;
+    case 'table':
+      return Icons.table_restaurant_outlined;
+    case 'clothes':
+      return Icons.checkroom_outlined;
+    case 'shoe':
+      return Icons.directions_walk_rounded;
+    case 'water':
+      return Icons.water_drop_outlined;
+    default:
+      return Icons.inventory_2_outlined;
+  }
+}
+
+const List<({String name, IconData icon, String label})>
+    availableCategoryIcons =
+    <({String name, IconData icon, String label})>[
+  (name: 'tent', icon: Icons.change_history_rounded, label: 'Tenda'),
+  (name: 'backpack', icon: Icons.backpack_outlined, label: 'Tas'),
+  (name: 'fire', icon: Icons.local_fire_department_outlined, label: 'Kompor'),
+  (name: 'light', icon: Icons.lightbulb_outline_rounded, label: 'Lampu'),
+  (name: 'bed', icon: Icons.bed_outlined, label: 'Matras'),
+  (name: 'sleep', icon: Icons.airline_seat_flat_outlined, label: 'Tidur'),
+  (name: 'cook', icon: Icons.restaurant_outlined, label: 'Masak'),
+  (name: 'chair', icon: Icons.chair_outlined, label: 'Kursi'),
+  (name: 'table', icon: Icons.table_restaurant_outlined, label: 'Meja'),
+  (name: 'clothes', icon: Icons.checkroom_outlined, label: 'Pakaian'),
+  (name: 'shoe', icon: Icons.directions_walk_rounded, label: 'Sepatu'),
+  (name: 'water', icon: Icons.water_drop_outlined, label: 'Air'),
+  (name: 'inventory', icon: Icons.inventory_2_outlined, label: 'Umum'),
+];
 
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
