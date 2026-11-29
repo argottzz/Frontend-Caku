@@ -479,7 +479,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     assets: _bannerAssets,
                     onTap: _showBannerSheet,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.sm),
                   if (_categories.isNotEmpty) ...[
                     const SectionHeader(title: 'Kategori'),
                     const SizedBox(height: AppSpacing.md),
@@ -488,7 +488,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: EdgeInsets.zero,
                       onSelect: (id) => _openCatalog(categoryId: id),
                     ),
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.sm),
                   ],
                   SectionHeader(
                     title: 'Rekomendasi',
