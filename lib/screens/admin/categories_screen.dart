@@ -92,10 +92,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     } on ApiException catch (error) {
       if (!mounted) return;
       AppSnack.error(context, error.message);
-    } catch (error) {
-      debugPrint('Simpan kategori error: $error');
+    } catch (error, stack) {
+      debugPrint('Simpan kategori error: $error\n$stack');
       if (mounted) {
-        AppSnack.error(context, 'Kategori gagal disimpan. Coba lagi.');
+        AppSnack.error(context, 'Kategori gagal disimpan: $error');
       }
     } finally {
       if (mounted) setState(() => _saving = false);
