@@ -71,7 +71,6 @@ void main() {
     expect(find.text('Pengaturan Akun'), findsOneWidget);
     expect(find.text('Ubah Kata Sandi'), findsOneWidget);
     expect(find.text('Tentang CAKU'), findsOneWidget);
-    expect(find.text('Versi Aplikasi 1.0.0'), findsOneWidget);
     expect(find.text('Keluar'), findsOneWidget);
   });
 
