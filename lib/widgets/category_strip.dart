@@ -47,7 +47,7 @@ class CategoryStrip extends StatelessWidget {
           height: 104,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: padding,
+            padding: padding.add(const EdgeInsets.only(right: 16)),
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
             itemBuilder: (context, index) => SizedBox(

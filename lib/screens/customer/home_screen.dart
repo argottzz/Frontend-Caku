@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -41,18 +43,35 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _loading = true;
   String? _error;
 
-  final PageController _bannerController = PageController();
+  final PageController _bannerController = PageController(viewportFraction: 0.9);
+  Timer? _bannerTimer;
 
   @override
   void initState() {
     super.initState();
     _load();
+    _startBannerAutoSlide();
   }
 
   @override
   void dispose() {
+    _bannerTimer?.cancel();
     _bannerController.dispose();
     super.dispose();
+  }
+
+  void _startBannerAutoSlide() {
+    _bannerTimer?.cancel();
+    _bannerTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!mounted || !_bannerController.hasClients) return;
+      final next = (_bannerController.page?.round() ?? 0) + 1;
+      final target = next % _bannerAssets.length;
+      _bannerController.animateToPage(
+        target,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    });
   }
 
   Future<void> _load() async {
@@ -404,7 +423,7 @@ class _HomeScreenState extends State<HomeScreen> {
               padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
               child: ForestHeader(
                 hero: true,
-                height: 210,
+                height: 190,
                 eyebrow: 'Halo, $name',
                 title: 'Siap berpetualang?',
                 subtitle: 'Perlengkapan camping siap menemani perjalananmu.',
@@ -531,10 +550,22 @@ class _BannerCarousel extends StatelessWidget {
     required this.onTap,
   });
 
+  static const List<String> _badges = <String>[
+    'TIPS PEMULA',
+    'PANDUAN SEWA',
+    'ATURAN SEWA',
+  ];
+
   static const List<String> _titles = <String>[
-    'Checklist Perlengkapan Wajib Camping',
-    'Panduan Cara Sewa & Scan QR',
-    'Syarat & Ketentuan Penyewaan',
+    'Checklist Alat Wajib',
+    'Cara Sewa & Scan QR',
+    'Syarat & Ketentuan',
+  ];
+
+  static const List<String> _subtitles = <String>[
+    'Panduan barang dasar sebelum mulai camping.',
+    'Langkah cepat sewa hingga bayar otomatis.',
+    'Info jaminan KTP & batas waktu kembali.',
   ];
 
   final PageController controller;
@@ -546,45 +577,126 @@ class _BannerCarousel extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 130,
+          height: 110,
           child: PageView.builder(
             controller: controller,
             itemCount: assets.length,
             itemBuilder: (context, index) => GestureDetector(
               onTap: () => onTap(index),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.lg),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      assets[index],
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
-                    Positioned(
-                      left: AppSpacing.md,
-                      bottom: AppSpacing.md,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                          vertical: AppSpacing.xs,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.forest.withValues(alpha: 0.78),
-                          borderRadius: BorderRadius.circular(AppRadius.pill),
-                        ),
-                        child: Text(
-                          _titles[index],
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        assets[index],
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                      ),
+                      Positioned.fill(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Colors.transparent,
+                                Colors.black.withValues(alpha: 0.55),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                      Positioned(
+                        left: AppSpacing.md,
+                        top: AppSpacing.md,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.sm,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.forest.withValues(alpha: 0.85),
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                          ),
+                          child: Text(
+                            _badges[index],
+                            style: const TextStyle(
+                              color: AppColors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: AppSpacing.md,
+                        right: AppSpacing.md,
+                        bottom: AppSpacing.md,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    _titles[index],
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: AppColors.white,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    _subtitles[index],
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: AppColors.white.withValues(
+                                        alpha: 0.85,
+                                      ),
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: AppSpacing.sm,
+                                vertical: AppSpacing.xs,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.white.withValues(alpha: 0.9),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.pill,
+                                ),
+                              ),
+                              child: const Text(
+                                'Cek Info >',
+                                style: TextStyle(
+                                  color: AppColors.forest,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

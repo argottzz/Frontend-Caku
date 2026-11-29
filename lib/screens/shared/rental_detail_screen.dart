@@ -9,7 +9,7 @@ import '../../state/app_scope.dart';
 import '../../widgets/app_buttons.dart';
 import '../../widgets/app_snack.dart';
 import '../../widgets/caku_app_bar.dart';
-import '../../widgets/confirm_dialog.dart';
+import '../../widgets/confirm_dialog.dart'; 
 import '../../widgets/form_widgets.dart';
 import '../../widgets/item_image.dart';
 import '../../widgets/layout.dart';

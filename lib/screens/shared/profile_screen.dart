@@ -15,6 +15,8 @@ import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_badge.dart';
 import '../admin/categories_screen.dart';
+import '../auth/login_screen.dart';
+import '../onboarding/onboarding_screen.dart';
 import 'admin_applications_screen.dart';
 import 'change_password_screen.dart';
 
@@ -286,9 +288,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       confirmLabel: 'Keluar',
       destructive: true,
     );
-    if (confirmed && context.mounted) {
-      await AuthScope.read(context).logout();
-    }
+    if (!confirmed || !context.mounted) return;
+    await AuthScope.read(context).logout();
+    if (!context.mounted) return;
+    // Halaman masuk/daftar mengganti rute akar dengan shell (lihat
+    // login_screen.dart), sehingga RootGate tidak lagi ada di pohon widget dan
+    // tidak bisa mengarahkan setelah sesi berakhir. Karena itu navigasi ke
+    // onboarding dilakukan di sini.
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const OnboardingScreen()),
+      (route) => false,
+    );
   }
 
   Future<void> _showAbout(BuildContext context) async {
@@ -360,10 +370,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final auth = AuthScope.of(context);
     final user = auth.user;
     if (user == null) {
-      return const Scaffold(
+      // Status tanpa pengguna muncul di dua keadaan: sesi kedaluwarsa (401)
+      // atau tepat setelah pengguna menekan Keluar. Pada kasus kedua _logout
+      // sudah menyiapkan navigasi, jadi cukup tampilkan status mengalihkan.
+      if (!auth.sessionExpired) {
+        return const Scaffold(
+          backgroundColor: AppColors.background,
+          body: LoadingView(message: 'Mengalihkan...'),
+        );
+      }
+      return Scaffold(
+        backgroundColor: AppColors.background,
         body: EmptyView(
-          title: 'Sesi tidak ditemukan',
+          icon: Icons.lock_outline_rounded,
+          title: 'Sesi berakhir',
           message: 'Silakan masuk kembali untuk melihat profil.',
+          actionLabel: 'Masuk',
+          onAction: () => Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
+            (route) => false,
+          ),
         ),
       );
     }
