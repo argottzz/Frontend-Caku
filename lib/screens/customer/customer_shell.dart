@@ -5,9 +5,6 @@ import '../../widgets/caku_bottom_nav.dart';
 import '../shared/rentals_screen.dart';
 import 'home_screen.dart';
 
-/// Kerangka navigasi utama customer: Home, Scan QR (tengah), dan Pesanan Saya.
-///
-/// Profil dipindahkan ke header Beranda. Katalog tidak lagi menjadi tab.
 class CustomerShell extends StatefulWidget {
   const CustomerShell({super.key});
 
@@ -22,7 +19,6 @@ class _CustomerShellState extends State<CustomerShell> {
 
   int _index = _homeIndex;
 
-  /// Dinaikkan setiap kali tab Sewa dibuka agar daftar sewa memuat ulang.
   int _rentalsEpoch = 0;
 
   void _select(int index) {

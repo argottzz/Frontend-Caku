@@ -14,7 +14,6 @@ import '../../widgets/image_source_field.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 
-/// Formulir tambah/ubah barang untuk admin.
 class ItemFormScreen extends StatefulWidget {
   const ItemFormScreen({super.key, this.item});
 

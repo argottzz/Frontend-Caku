@@ -12,14 +12,6 @@ import '../../widgets/status_badge.dart';
 import 'admin_application_panel.dart';
 import 'admin_application_review_panel.dart';
 
-/// Halaman Permohonan Admin untuk kedua peran.
-///
-/// * Customer melihat status permohonan miliknya sendiri (dulu halaman
-///   Permohonan Menjadi Admin).
-/// * Admin melihat daftar permohonan dan meninjau satu permohonan di halaman
-///   yang sama (dulu halaman Daftar + Detail Permohonan).
-///
-/// Isi tiap peran dipisah ke file sendiri agar halaman ini tetap ringkas.
 class AdminApplicationsScreen extends StatefulWidget {
   const AdminApplicationsScreen({super.key});
 
@@ -29,11 +21,8 @@ class AdminApplicationsScreen extends StatefulWidget {
 }
 
 class _AdminApplicationsScreenState extends State<AdminApplicationsScreen> {
-  /// Permohonan yang sedang ditinjau admin; `null` berarti daftar.
   int? _openId;
 
-  /// Dinaikkan setiap kali review selesai agar daftar memuat ulang tanpa
-  /// membuang filter dan posisi gulir yang sudah dipilih admin.
   int _listEpoch = 0;
 
   void _openDetail(int id) => setState(() => _openId = id);
@@ -49,8 +38,6 @@ class _AdminApplicationsScreenState extends State<AdminApplicationsScreen> {
     final showingDetail = openId != null;
 
     return PopScope(
-      // Back sistem saat detail terbuka harus kembali ke daftar, bukan
-      // menutup seluruh halaman.
       canPop: !showingDetail,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && showingDetail) _closeDetail();
@@ -73,8 +60,6 @@ class _AdminApplicationsScreenState extends State<AdminApplicationsScreen> {
                     : 'Permohonan Menjadi Admin',
                 showBack: true,
               ),
-        // IndexedStack menjaga daftar tetap hidup saat detail dibuka,
-        // sehingga filter status dan posisi gulir tidak hilang.
         body: isAdmin
             ? IndexedStack(
                 index: showingDetail ? 1 : 0,
@@ -98,13 +83,11 @@ class _AdminApplicationsScreenState extends State<AdminApplicationsScreen> {
   }
 }
 
-/// Daftar permohonan untuk admin: filter status + kartu pemohon.
 class _AdminApplicationList extends StatefulWidget {
   const _AdminApplicationList({required this.onOpen, this.refreshToken = 0});
 
   final ValueChanged<int> onOpen;
 
-  /// Berubah saat review selesai; daftar memuat ulang tanpa dibangun ulang.
   final int refreshToken;
 
   @override
@@ -243,7 +226,6 @@ class _AdminApplicationListState extends State<_AdminApplicationList> {
   }
 }
 
-/// Satu baris permohonan: inisial pemohon, identitas, tanggal, dan status.
 class _ApplicationCard extends StatelessWidget {
   const _ApplicationCard({
     required this.nama,
@@ -259,7 +241,6 @@ class _ApplicationCard extends StatelessWidget {
   final String? status;
   final VoidCallback onTap;
 
-  /// Inisial maksimal dua huruf dari nama pemohon.
   String get _initials {
     final parts = nama.trim().split(RegExp(r'\s+'));
     if (parts.isEmpty || parts.first.isEmpty) return '?';

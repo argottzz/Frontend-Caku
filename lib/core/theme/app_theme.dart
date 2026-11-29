@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Skala jarak 4pt yang dipakai seluruh layar.
 abstract final class AppSpacing {
   static const double xs = 4;
   static const double sm = 8;
@@ -21,19 +20,18 @@ abstract final class AppSpacing {
   static const double grid = 12;
   static const double formField = 16;
   static const double inline = 8;
-  static const double bottomClearance = 116; // scroll clearance layar utama
+  static const double bottomClearance = 116;
 }
 
-/// Radius sudut yang konsisten (desain.md §5).
 abstract final class AppRadius {
-  static const double sm = 8; // badge / chip kecil
-  static const double md = 12; // input & tombol
-  static const double lg = 16; // kartu & panel
-  static const double chip = 12; // filter chip
-  static const double nav = 20; // floating bottom nav
-  static const double button = 12; // tombol
-  static const double modal = 20; // modal & feedback popup
-  static const double pill = 999; // hanya untuk kontrol berbentuk kapsul
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+  static const double chip = 12;
+  static const double nav = 20;
+  static const double button = 12;
+  static const double modal = 20;
+  static const double pill = 999;
 }
 
 abstract final class AppTheme {
@@ -168,8 +166,6 @@ abstract final class AppTheme {
           fontFamily: fontFamily,
         ),
       ),
-      // Isian lembut: fill Surface Soft tanpa border tegas; border hanya
-      // muncul saat fokus (Primary) dan saat error.
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.mist,
@@ -281,7 +277,6 @@ abstract final class AppTheme {
           side: const BorderSide(color: AppColors.border),
         ),
       ),
-      // Permukaan kartu/sheet mengikuti Surface, bukan abu netral Material.
       canvasColor: AppColors.surface,
       dividerTheme: const DividerThemeData(
         color: AppColors.border,

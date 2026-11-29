@@ -17,8 +17,6 @@ import '../../widgets/quantity_stepper.dart';
 import '../../widgets/state_views.dart';
 import 'checkout_screen.dart';
 
-/// Keranjang sisi klien. Tidak ada endpoint keranjang di backend, sehingga
-/// isi keranjang disimpan di aplikasi sampai pengajuan sewa dikirim.
 class CartScreen extends StatefulWidget {
   const CartScreen({
     super.key,
@@ -302,8 +300,6 @@ class _CartScreenState extends State<CartScreen> {
                           : null,
                     );
 
-                    // Di ponsel sempit tombol dan total tidak muat sebaris,
-                    // jadi tombol diletakkan di bawah total.
                     if (constraints.maxWidth < 360) {
                       return Column(
                         mainAxisSize: MainAxisSize.min,

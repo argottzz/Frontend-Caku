@@ -5,9 +5,6 @@ import '../../core/theme/app_theme.dart';
 import '../../widgets/caku_logo.dart';
 import '../../widgets/layout.dart';
 
-/// Kerangka layar autentikasi: panel merek di layar lebar, header ringkas
-/// di ponsel. Judul dan keterangan berada di luar kartu, sedangkan seluruh
-/// isian form berada di dalam satu kartu agar fokus pengguna jelas.
 class AuthShell extends StatelessWidget {
   const AuthShell({
     super.key,
@@ -23,8 +20,6 @@ class AuthShell extends StatelessWidget {
   final Widget child;
   final Widget? footer;
 
-  /// Tombol kembali di atas form. `null` berarti halaman ini bukan halaman
-  /// yang dibuka dari halaman lain, jadi tidak ada tombol yang tidak berefek.
   final VoidCallback? onBack;
 
   @override
@@ -80,7 +75,6 @@ class AuthShell extends StatelessWidget {
   }
 }
 
-/// Panel merek di layar lebar: foto hutan, logo, dan poin keunggulan.
 class _BrandPanel extends StatelessWidget {
   const _BrandPanel();
 
@@ -226,8 +220,6 @@ class _FormArea extends StatelessWidget {
   }
 }
 
-/// Logo, judul dan sub-judul di tengah, lalu form di dalam kartu dan tautan
-/// pindah halaman di bawahnya (di luar kartu).
 class _FormContent extends StatelessWidget {
   const _FormContent({
     required this.title,

@@ -1,10 +1,6 @@
 import '../core/network/api_client.dart';
 import '../core/network/api_exception.dart';
 
-/// Layanan pengajuan menjadi admin. Endpoint backend:
-/// POST /admin-applications, GET /admin-applications/me,
-/// GET /admin-applications, GET /admin-applications/:id,
-/// PATCH /admin-applications/:id/approve, PATCH /admin-applications/:id/reject
 class AdminApplicationService {
   AdminApplicationService(this._client);
 
@@ -36,7 +32,6 @@ class AdminApplicationService {
     return response.dataList;
   }
 
-  /// Jumlah pengajuan yang masih menunggu ditinjau, untuk lencana dashboard.
   Future<int> pendingCount() async {
     final response = await _client.get(
       '/admin-applications',
@@ -62,7 +57,6 @@ class AdminApplicationService {
   }
 }
 
-/// Status pengajuan admin yang dikembalikan backend.
 String applicationStatus(Map<String, dynamic>? data) {
   if (data == null) return 'none';
   return (data['admin_application_status'] as String?) ?? 'none';

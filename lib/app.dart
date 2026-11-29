@@ -31,7 +31,6 @@ class _CakuAppState extends State<CakuApp> {
   Future<void> _prepare() async {
     await Future.wait([
       widget.services.auth.initialize(),
-      // Menjaga splash tetap terlihat singkat agar tidak berkedip.
       Future<void>.delayed(const Duration(milliseconds: 700)),
     ]);
   }
@@ -71,7 +70,6 @@ class _CakuAppState extends State<CakuApp> {
   }
 }
 
-/// Menentukan layar berdasarkan status sesi dan role pengguna.
 class RootGate extends StatefulWidget {
   const RootGate({super.key});
 
@@ -96,15 +94,11 @@ class _RootGateState extends State<RootGate> {
     if (_lastStatus != auth.status) {
       final previous = _lastStatus;
       _lastStatus = auth.status;
-      // Saat sesi berakhir (logout), baca ulang flag onboarding agar layar
-      // onboarding tampil kembali, bukan langsung ke login.
       if (previous == AuthStatus.authenticated &&
           auth.status == AuthStatus.unauthenticated) {
         _onboardingFuture = null;
       }
       if (previous != null) {
-        // Tutup rute yang terbuka saat sesi berubah (mis. form register
-        // setelah berhasil, atau halaman detail saat sesi berakhir).
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
           final navigator = Navigator.maybeOf(context);

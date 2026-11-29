@@ -18,19 +18,11 @@ import '../admin/categories_screen.dart';
 import 'admin_applications_screen.dart';
 import 'change_password_screen.dart';
 
-/// Versi yang ditampilkan di bawah tombol Keluar; mengikuti `pubspec.yaml`.
 const String _appVersion = '1.0.0';
 
-/// Profil pengguna. Customer: [14], Admin: [28].
-///
-/// Satu mode saja: tab Profil pada shell (customer & admin). Admin mendapat
-/// section Manajemen & Operasional (permohonan admin, kategori, aturan sewa),
-/// sedangkan customer mendapat status permohonan adminnya sendiri.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, this.loadPendingCount});
 
-  /// Sumber data opsional untuk pengujian; produksi memakai
-  /// [AdminApplicationService.pendingCount].
   final Future<int> Function()? loadPendingCount;
 
   @override
@@ -38,10 +30,8 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  /// Status permohonan admin terakhir (`none`/`pending`/`approved`/`rejected`).
   String? _applicationStatus;
 
-  /// Jumlah permohonan admin yang menunggu ditinjau, untuk lencana menu.
   int _pendingApplications = 0;
   bool _uploadingImage = false;
   bool _removingImage = false;
@@ -85,8 +75,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  /// Aksi foto profil dipadatkan ke satu ikon kamera di sudut avatar:
-  /// pilih dari galeri, ambil foto, atau hapus foto yang sedang dipakai.
   Future<void> _choosePhotoAction(BuildContext context) async {
     final hasImage =
         (AuthScope.maybeOf(context)?.user?.profileImage ?? '').isNotEmpty;
@@ -259,10 +247,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _loadPendingApplications();
   }
 
-  /// Lencana "N Baru" pada menu Permohonan Admin.
-  ///
-  /// Memakai `GET /admin-applications?status=pending&limit=1`; jumlahnya
-  /// diambil dari `pagination.total`, bukan panjang daftar.
   Future<void> _loadPendingApplications() async {
     final user = AuthScope.maybeOf(context)?.user;
     if (user == null || !user.isAdmin) return;
@@ -274,17 +258,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
       setState(() => _pendingApplications = count);
     } catch (error) {
-      // Lencana hanya pelengkap: kegagalan memuat tidak memblokir profil.
       debugPrint('Jumlah permohonan admin gagal dimuat: $error');
     }
   }
 
-  /// Hanya keterangan status yang ditampilkan; pengajuan tetap dilakukan di
-  /// [AdminApplicationsScreen].
   Future<void> _loadApplicationStatus() async {
     final auth = AuthScope.maybeOf(context);
     final user = auth?.user;
-    // Status hanya relevan untuk customer yang sudah punya sesi.
     if (user == null || user.isAdmin) return;
     try {
       final data = await AppScope.read(
@@ -293,7 +273,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (!mounted) return;
       setState(() => _applicationStatus = applicationStatus(data));
     } catch (error) {
-      // Status hanya pelengkap: kegagalan memuat tidak boleh memblokir profil.
       debugPrint('Status pengajuan admin gagal dimuat: $error');
     }
   }
@@ -394,7 +373,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: CakuAppBar(title: title),
+      appBar: CakuAppBar(
+        title: title,
+        showBack: Navigator.of(context).canPop(),
+      ),
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -497,8 +479,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
-                    // Admin sudah mengatur aturan sewa di section di atas,
-                    // jadi di sini cukup Tentang CAKU.
                     if (!isAdmin)
                       _MenuItem(
                         icon: Icons.description_outlined,
@@ -531,10 +511,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 }
 
-/// Kartu identitas pengguna: avatar inisial, nama, email, dan label role.
-///
-/// Tinggi kartu dijaga ringkas: aksi foto dipadatkan menjadi satu ikon kamera
-/// di sudut avatar, jadi tidak ada baris tombol "Ubah/Hapus foto" lagi.
 class _IdentityCard extends StatelessWidget {
   const _IdentityCard({
     required this.initials,
@@ -617,8 +593,6 @@ class _IdentityCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodySmall,
                   )
                 else
-                  // Teks ini satu-satunya jalan masuk ke dialog edit profil
-                  // saat nomor telepon masih kosong.
                   InkWell(
                     onTap: onEdit,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -651,7 +625,6 @@ class _IdentityCard extends StatelessWidget {
   }
 }
 
-/// Avatar bulat dengan ikon kamera kecil di sudut kanan bawah.
 class _Avatar extends StatelessWidget {
   const _Avatar({
     required this.initials,
@@ -759,7 +732,6 @@ class _Initials extends StatelessWidget {
   }
 }
 
-/// Lencana jumlah di kanan menu, contoh "2 Baru".
 class _CountBadge extends StatelessWidget {
   const _CountBadge({required this.count});
 
@@ -776,7 +748,6 @@ class _CountBadge extends StatelessWidget {
   }
 }
 
-/// Tombol Keluar berbentuk kartu agar tetap utuh di semua ukuran layar.
 class _LogoutCard extends StatelessWidget {
   const _LogoutCard({required this.onTap});
 
@@ -818,7 +789,6 @@ class _LogoutCard extends StatelessWidget {
   }
 }
 
-/// Label heading kecil di atas tiap kelompok kartu.
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
 
@@ -942,7 +912,6 @@ class _MenuItem extends StatelessWidget {
   }
 }
 
-/// Memformat nomor telepon agar mudah dibaca (mis. 0857-3737-2213).
 String _formatPhone(String value) {
   final trimmed = value.trim();
   final prefix = trimmed.startsWith('+') ? '+' : '';

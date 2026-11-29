@@ -20,10 +20,6 @@ import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 import 'scan_qr_payment_screen.dart';
 
-/// Layar pembayaran via QR Code untuk sebuah pesanan sewa.
-///
-/// Menampilkan kode QR dari data transaksi, tombol unduh QR (galeri di mobile,
-/// unduhan berkas di web), dan tombol untuk membuka pemindai QR.
 class PaymentQrScreen extends StatefulWidget {
   const PaymentQrScreen({super.key, required this.rental});
 
@@ -73,7 +69,6 @@ class _PaymentQrScreenState extends State<PaymentQrScreen> {
         );
       }
     } catch (_) {
-      // Abaikan error polling; coba lagi pada tick berikutnya.
     }
   }
 

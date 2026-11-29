@@ -1,4 +1,3 @@
-/// Kesalahan yang berasal dari API atau jaringan.
 class ApiException implements Exception {
   ApiException({
     required this.message,
@@ -6,11 +5,9 @@ class ApiException implements Exception {
     this.fieldErrors = const {},
   });
 
-  /// Status HTTP, atau `null` bila kegagalan terjadi sebelum respons diterima.
   final int? statusCode;
   final String message;
 
-  /// Pesan validasi per field, contoh `{'email': 'Format email tidak valid'}`.
   final Map<String, String> fieldErrors;
 
   bool get isUnauthorized => statusCode == 401;

@@ -4,11 +4,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'token_backup_mobile.dart'
     if (dart.library.html) 'token_backup_web.dart';
 
-/// Penyimpanan token JWT.
-///
-/// Mobile memakai secure storage. Bila platform web gagal menyediakan
-/// penyimpanan aman (mis. konteks non-HTTPS), token disimpan di memori agar
-/// aplikasi tetap dapat dipakai selama sesi berjalan.
 class TokenStorage {
   TokenStorage({FlutterSecureStorage? storage})
     : _storage =
@@ -94,7 +89,6 @@ class TokenStorage {
     await deleteTokenBackup();
   }
 
-  /// Membaca flag apakah onboarding sudah pernah dilihat.
   Future<bool> readOnboardingSeen() async {
     if (_useMemoryFallback) return _memoryOnboardingSeen;
     for (var attempt = 0; attempt < 2; attempt++) {
@@ -115,7 +109,6 @@ class TokenStorage {
     return _memoryOnboardingSeen;
   }
 
-  /// Menandai onboarding sebagai sudah dilihat.
   Future<void> writeOnboardingSeen() async {
     _memoryOnboardingSeen = true;
     if (_useMemoryFallback) return;
@@ -134,7 +127,6 @@ class TokenStorage {
     }
   }
 
-  /// Menghapus flag onboarding (dipakai saat logout agar onboarding tampil lagi).
   Future<void> clearOnboardingSeen() async {
     _memoryOnboardingSeen = false;
     if (_useMemoryFallback) return;

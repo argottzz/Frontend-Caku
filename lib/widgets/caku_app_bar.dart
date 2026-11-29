@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// AppBar konsisten untuk seluruh halaman: judul dan subjudul ditengahkan
-/// tanpa ikon pendamping, sedangkan aksi (mis. keranjang) selalu di kanan.
-///
-/// Dipakai semua layar kecuali Beranda, yang memakai header besar sebagai
-/// pembuka aplikasi.
 class CakuAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CakuAppBar({
     super.key,
@@ -26,13 +21,9 @@ class CakuAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final bool showBack;
 
-  /// Tombol kiri kustom, dipakai layar yang menampilkan detail di dalam
-  /// halaman yang sama (kembali ke daftar, bukan keluar halaman).
   final Widget? leading;
   final PreferredSizeWidget? bottom;
 
-  /// Bila diisi, ikon keranjang tampil sebagai aksi paling kanan dengan posisi
-  /// yang sama di semua halaman.
   final VoidCallback? onCartTap;
   final int cartBadge;
 
@@ -101,8 +92,6 @@ class CakuAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Ikon keranjang di kanan AppBar, dipakai semua halaman agar posisinya
-/// konsisten.
 class CartButton extends StatelessWidget {
   const CartButton({super.key, required this.quantity, required this.onTap});
 
@@ -148,7 +137,6 @@ class CartButton extends StatelessWidget {
   }
 }
 
-/// Avatar inisial pengguna untuk akses profil.
 class UserAvatar extends StatelessWidget {
   const UserAvatar({
     super.key,

@@ -1,4 +1,3 @@
-/// Validasi isian yang mengikuti aturan backend.
 abstract final class Validators {
   static final RegExp _email = RegExp(
     r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$',
@@ -69,7 +68,6 @@ abstract final class Validators {
     return null;
   }
 
-  /// Mengubah isian uang pengguna (`75.000` atau `75000,50`) menjadi angka.
   static double parseMoney(String value) {
     final normalized = value.trim().replaceAll('.', '').replaceAll(',', '.');
     return double.tryParse(normalized) ?? 0;

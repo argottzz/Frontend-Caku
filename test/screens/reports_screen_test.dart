@@ -85,7 +85,6 @@ void main() {
     expect(find.text('Ekspor PDF'), findsOneWidget);
     expect(find.text('Rp 316.000'), findsOneWidget);
     expect(find.text('Tidak ada transaksi'), findsOneWidget);
-    // Reset hanya muncul setelah filter tanggal aktif.
     expect(find.text('Reset'), findsNothing);
   });
 

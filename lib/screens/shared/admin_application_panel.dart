@@ -12,17 +12,9 @@ import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_badge.dart';
 
-/// Panel "Pengajuan Saya" untuk customer: status permohonan menjadi admin,
-/// pengajuan baru, dan alasan penolakan bila ada.
-///
-/// Isinya dipindahkan apa adanya dari halaman Permohonan Menjadi Admin yang
-/// dulu berdiri sendiri; kerangka layar (AppBar dan tab) disediakan
-/// [AdminApplicationsScreen].
 class CustomerApplicationPanel extends StatefulWidget {
   const CustomerApplicationPanel({super.key, this.onStatusChanged});
 
-  /// Dipanggil setiap status berhasil dimuat, agar lencana di Profil ikut
-  /// diperbarui tanpa memuat ulang profil.
   final ValueChanged<String>? onStatusChanged;
 
   @override
@@ -166,7 +158,6 @@ class _CustomerApplicationPanelState extends State<CustomerApplicationPanel> {
       );
     }
 
-    // rejected
     final reason = _application?['admin_rejection_reason']?.toString().trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -194,7 +185,6 @@ class _CustomerApplicationPanelState extends State<CustomerApplicationPanel> {
   }
 }
 
-/// Isi tombol utama: spinner saat dikirim, teks saat diam.
 class _SubmittingIndicator extends StatelessWidget {
   const _SubmittingIndicator({required this.submitting, required this.label});
 

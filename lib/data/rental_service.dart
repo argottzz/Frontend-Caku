@@ -65,7 +65,6 @@ class RentalService {
     return Rental.fromJson(response.dataMap);
   }
 
-  /// Konfirmasi pembayaran QR: kirim payload QR ke backend.
   Future<Rental> payWithQr(String qrCodePayload) async {
     final response = await _client.post(
       '/rentals/pay-qr',

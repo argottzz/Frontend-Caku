@@ -40,7 +40,6 @@ class AuthController extends ChangeNotifier {
       _user = await _service.me();
       _status = AuthStatus.authenticated;
     } on ApiException catch (error) {
-      // Token kedaluwarsa atau pengguna sudah tidak ada.
       if (error.isUnauthorized || error.isForbidden) {
         await storage.clear();
         _client.token = null;
@@ -75,18 +74,16 @@ class AuthController extends ChangeNotifier {
     return result.user;
   }
 
-  /// Menyegarkan data pengguna, mis. setelah role berubah.
   Future<void> refreshUser() async {
     if (!isAuthenticated) return;
     try {
       _user = await _service.me();
       notifyListeners();
     } on ApiException {
-      // Abaikan: sesi akan ditangani oleh pemanggil bila perlu.
+      // ignore: empty_catches
     }
   }
 
-  /// Memperbarui data user dari response backend (mis. setelah upload foto profil).
   void setUser(User user) {
     _user = user;
     notifyListeners();
@@ -102,7 +99,6 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Dipanggil otomatis oleh [ApiClient] saat menerima `401`.
   Future<void> handleUnauthorized() async {
     if (_status == AuthStatus.unauthenticated) return;
     _sessionExpired = true;

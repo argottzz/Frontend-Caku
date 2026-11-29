@@ -1,5 +1,3 @@
-/// Pemformat angka, uang, dan tanggal berbahasa Indonesia tanpa dependensi
-/// tambahan.
 abstract final class Formatters {
   static const List<String> _bulan = [
     'Jan',
@@ -43,7 +41,6 @@ abstract final class Formatters {
     return '${negative ? '-' : ''}Rp $buffer';
   }
 
-  /// Uang dari API berupa string desimal, contoh `"75000.00"`.
   static String rupiahFromApi(Object? value) => rupiah(parseMoney(value));
 
   static double parseMoney(Object? value) {
@@ -52,7 +49,6 @@ abstract final class Formatters {
     return 0;
   }
 
-  /// Angka polos dengan pemisah ribuan, untuk isian formulir.
   static String thousands(num value) {
     final digits = value.round().abs().toString();
     final buffer = StringBuffer(value < 0 ? '-' : '');
@@ -78,14 +74,12 @@ abstract final class Formatters {
     return '${date(local)} - $hour:$minute';
   }
 
-  /// Format yang diterima backend: `YYYY-MM-DD`.
   static String ymd(DateTime value) {
     final month = value.month.toString().padLeft(2, '0');
     final day = value.day.toString().padLeft(2, '0');
     return '${value.year}-$month-$day';
   }
 
-  /// Membaca `YYYY-MM-DD` atau ISO timestamp dari API.
   static DateTime? parseDate(Object? value) {
     if (value is! String || value.trim().isEmpty) return null;
     return DateTime.tryParse(value);

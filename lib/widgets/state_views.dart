@@ -169,7 +169,6 @@ class EmptyView extends StatelessWidget {
   }
 }
 
-/// Kartu peringatan ringan di dalam konten.
 class InlineNotice extends StatelessWidget {
   const InlineNotice({
     super.key,
@@ -181,7 +180,6 @@ class InlineNotice extends StatelessWidget {
 
   final String message;
 
-  /// Judul opsional untuk notice yang butuh hierarki dua tingkat.
   final String? title;
   final IconData icon;
   final NoticeTone tone;
@@ -239,7 +237,6 @@ class InlineNotice extends StatelessWidget {
 
 enum NoticeTone { info, warning, error, success }
 
-/// Placeholder bergaya saat daftar sedang dimuat.
 class ListSkeleton extends StatelessWidget {
   const ListSkeleton({super.key, this.count = 4, this.itemHeight = 96});
 

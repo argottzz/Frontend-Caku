@@ -17,8 +17,6 @@ import 'cart_screen.dart';
 import 'item_detail_screen.dart';
 import 'widgets/item_card.dart';
 
-/// Halaman Jelajahi: pusat pencarian, filter kategori, sorting, dan hasil
-/// katalog. Dibuka dari Beranda, bukan sebagai tab navigasi.
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({
     super.key,
@@ -83,7 +81,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       if (!mounted) return;
       setState(() => _categories = categories);
     } on ApiException {
-      // Kategori bersifat pelengkap; kegagalan tidak menghalangi katalog.
+      // ignore: empty_catches
     }
   }
 
@@ -391,7 +389,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
   }
 }
 
-/// Tombol sorting ringkas: ikon di bar, pilihan di menu.
 class _SortButton extends StatelessWidget {
   const _SortButton({required this.value, required this.onChanged});
 

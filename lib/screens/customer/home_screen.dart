@@ -20,10 +20,6 @@ import 'item_detail_screen.dart';
 import 'widgets/item_card.dart';
 import '../shared/profile_screen.dart';
 
-/// Layar beranda customer: sapaan, pencarian, kategori, dan rekomendasi.
-///
-/// Beranda adalah satu-satunya halaman dengan header besar (hero); halaman
-/// lain memakai AppBar biasa agar tidak berulang.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -273,7 +269,6 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 
-/// Carousel banner di beranda dengan indikator halaman halus.
 class _BannerCarousel extends StatelessWidget {
   const _BannerCarousel({required this.controller, required this.assets});
 

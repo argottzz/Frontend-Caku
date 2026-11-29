@@ -9,23 +9,10 @@ import '../../../models/item.dart';
 import '../../../widgets/item_image.dart';
 import '../../../widgets/status_badge.dart';
 
-/// Tinggi area teks di bawah foto, diukur dari isi kartu: padding 12+12,
-/// label kategori 17, jarak 4, nama dua baris 36, harga 23, jarak 8, dan
-/// badge stok 17 = 137, ditambah sedikit kelonggaran pembulatan subpiksel.
 const double _itemCardTextHeight = 140;
 
-/// Lebar kartu yang nyaman dibaca; jumlah kolom dihitung dari angka ini.
 const double _itemCardTargetWidth = 200;
 
-/// Grid produk bersama untuk Beranda dan Katalog, sehingga tinggi kartu selalu
-/// identik di kedua layar.
-///
-/// Tinggi kartu dihitung dari lebar kolom, bukan angka tetap. Foto memakai
-/// AspectRatio 4:3 sehingga tingginya ikut melebar; dengan tinggi tetap, layar
-/// lebar menyisakan ruang teks terlalu kecil dan kartu overflow.
-///
-/// [gridWidth] adalah lebar area grid setelah padding layar.
-/// [textScaler] dipakai agar kartu ikut meninggi saat ukuran teks diperbesar.
 SliverGridDelegateWithFixedCrossAxisCount itemGridDelegateFor(
   double gridWidth, {
   TextScaler textScaler = TextScaler.noScaling,
@@ -40,8 +27,6 @@ SliverGridDelegateWithFixedCrossAxisCount itemGridDelegateFor(
   );
 }
 
-/// Grid produk yang menyesuaikan jumlah kolom dan tinggi kartu dengan lebar
-/// area yang tersedia (lihat [itemGridDelegateFor]).
 class ItemGrid extends StatelessWidget {
   const ItemGrid({
     super.key,

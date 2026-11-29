@@ -6,7 +6,6 @@ import 'package:http_parser/http_parser.dart';
 
 import 'api_exception.dart';
 
-/// Satu file yang akan dikirim sebagai multipart.
 class FileUpload {
   const FileUpload({
     required this.filename,
@@ -75,11 +74,9 @@ class ApiResponse {
   }
 }
 
-/// Klien HTTP tunggal untuk seluruh aplikasi.
 class ApiClient {
   ApiClient({required this.baseUrl, this.onUnauthorized});
 
-  /// Dipanggil saat request bertoken menerima `401`.
   final Future<void> Function()? onUnauthorized;
 
   static const Duration _timeout = Duration(seconds: 20);
@@ -160,7 +157,6 @@ class ApiClient {
     );
   }
 
-  /// POST multipart. Field teks dikirim sebagai string.
   Future<ApiResponse> postMultipart(
     String path, {
     required Map<String, String> fields,
@@ -174,7 +170,6 @@ class ApiClient {
     );
   }
 
-  /// PUT multipart untuk pembaruan penuh data barang.
   Future<ApiResponse> putMultipart(
     String path, {
     required Map<String, String> fields,
@@ -183,7 +178,6 @@ class ApiClient {
     return _executeMultipart(path, fields: fields, files: files, method: 'PUT');
   }
 
-  /// PATCH multipart, dipakai untuk pembaruan sebagian (mis. foto profil).
   Future<ApiResponse> patchMultipart(
     String path, {
     required Map<String, String> fields,

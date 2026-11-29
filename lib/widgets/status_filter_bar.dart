@@ -4,8 +4,6 @@ import '../core/theme/app_theme.dart';
 import '../models/rental.dart';
 import 'category_strip.dart';
 
-/// Baris filter status transaksi, memakai chip yang sama dengan kategori agar
-/// bahasa visual filter konsisten di seluruh aplikasi.
 class StatusFilterBar extends StatelessWidget {
   const StatusFilterBar({
     super.key,

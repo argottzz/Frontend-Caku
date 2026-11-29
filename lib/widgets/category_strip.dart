@@ -4,10 +4,6 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../models/category.dart';
 
-/// Deretan kategori berbentuk ikon dengan label kecil di bawahnya.
-///
-/// Dipakai bersama oleh Beranda, Katalog, dan Kelola Barang agar filter
-/// kategori selalu tampil identik di semua layar.
 class CategoryStrip extends StatelessWidget {
   const CategoryStrip({
     super.key,
@@ -19,7 +15,6 @@ class CategoryStrip extends StatelessWidget {
 
   final List<Category> categories;
 
-  /// `null` berarti pilihan "Semua".
   final int? selectedId;
   final ValueChanged<int?> onSelect;
   final EdgeInsetsGeometry padding;
@@ -42,8 +37,6 @@ class CategoryStrip extends StatelessWidget {
         ),
     ];
 
-    // Lebar dibagi rata agar tepi kanan sejajar dengan tepi kiri; bila tidak
-    // muat (banyak kategori / layar sempit) kembali menjadi daftar bergulir.
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth - padding.horizontal;
@@ -62,7 +55,9 @@ class CategoryStrip extends StatelessWidget {
           child: ListView(
             scrollDirection: Axis.horizontal,
             padding: padding,
-            children: items,
+            children: [
+              for (final item in items) SizedBox(width: 76, child: item),
+            ],
           ),
         );
       },
@@ -70,8 +65,6 @@ class CategoryStrip extends StatelessWidget {
   }
 }
 
-/// Ikon kategori dipilih dari kata kunci nama kategori. Kategori baru dari
-/// backend otomatis memakai ikon bawaan sehingga tetap tampil rapi.
 IconData categoryIconFor(String nama) {
   final n = nama.toLowerCase();
   if (n.contains('tenda')) return Icons.change_history_rounded;
@@ -82,6 +75,7 @@ IconData categoryIconFor(String nama) {
   if (n.contains('lampu') || n.contains('senter')) {
     return Icons.lightbulb_outline_rounded;
   }
+  if (n.contains('listrik')) return Icons.bolt_outlined;
   if (n.contains('matras')) return Icons.bed_outlined;
   if (n.contains('tidur') || n.contains('sleeping')) {
     return Icons.airline_seat_flat_outlined;
@@ -101,7 +95,6 @@ IconData categoryIconFor(String nama) {
   return Icons.inventory_2_outlined;
 }
 
-/// Memperpendek nama kategori menjadi 1-2 kata agar tidak terpotong elipsis.
 String categoryShortLabel(String nama) {
   final n = nama.toLowerCase();
   if (n.contains('tenda')) return 'Tenda';
@@ -120,7 +113,6 @@ String categoryShortLabel(String nama) {
   return parts.isEmpty ? nama : parts.first;
 }
 
-/// Tile kategori tunggal: kotak ikon dengan label di bawahnya.
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
     super.key,
@@ -186,7 +178,6 @@ class CategoryTile extends StatelessWidget {
   }
 }
 
-/// Chip kategori berbentuk kapsul. Masih dipakai bar filter status transaksi.
 class CategoryChip extends StatelessWidget {
   const CategoryChip({
     super.key,

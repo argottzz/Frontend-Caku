@@ -27,7 +27,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
   int _quantity = 1;
   bool _refreshing = false;
 
-  /// Deskripsi dipotong di [maxLines] sampai pengguna menekan "Baca selengkapnya".
   bool _descExpanded = false;
   static const int _descMaxLines = 3;
 
@@ -137,8 +136,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
           Expanded(
             child: CustomScrollView(
               slivers: [
-                // Hero gambar edge-to-edge (4:3 sesuai design.md) dengan
-                // tombol kembali melayang.
                 SliverToBoxAdapter(
                   child: GestureDetector(
                     onTap: _openImage,
@@ -207,7 +204,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                     ),
                   ),
                 ),
-                // Konten utama menumpuk ke atas hero dengan sudut atas membulat.
                 SliverToBoxAdapter(
                   child: Transform.translate(
                     offset: const Offset(0, -AppRadius.modal),
@@ -414,7 +410,6 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
   }
 }
 
-/// Tombol lingkaran melayang di atas hero image.
 class _CircleAction extends StatelessWidget {
   const _CircleAction({
     required this.icon,
@@ -483,8 +478,6 @@ class _KategoriPill extends StatelessWidget {
   }
 }
 
-/// Deskripsi dengan toggle "Baca selengkapnya" hanya bila teks benar-benar
-/// melebihi batas baris, sehingga deskripsi pendek tetap tampil utuh.
 class _Description extends StatelessWidget {
   const _Description({
     required this.text,
@@ -550,7 +543,6 @@ class _Description extends StatelessWidget {
   }
 }
 
-/// Bar aksi bawah: total sewa di kiri, stepper jumlah + CTA pill di kanan.
 class _BottomActionBar extends StatelessWidget {
   const _BottomActionBar({
     required this.item,
@@ -661,7 +653,6 @@ class _BottomActionBar extends StatelessWidget {
   }
 }
 
-/// Tombol keranjang bulat di atas hero image dengan badge jumlah.
 class _CartCircleButton extends StatelessWidget {
   const _CartCircleButton({required this.count, required this.onTap});
 
@@ -730,7 +721,6 @@ class _CartCircleButton extends StatelessWidget {
   }
 }
 
-/// Kartu informasi kecil berisi ikon, nilai utama, dan label.
 class _InfoCard extends StatelessWidget {
   const _InfoCard({
     required this.icon,

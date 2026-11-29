@@ -11,7 +11,6 @@ import '../data/user_service.dart';
 import 'auth_controller.dart';
 import 'cart_controller.dart';
 
-/// Kumpulan dependensi aplikasi yang dibuat sekali di [main].
 class AppServices {
   AppServices._({
     required this.api,
@@ -58,7 +57,6 @@ class AppServices {
   final UserService users;
 }
 
-/// Akses dependensi non-reaktif.
 class AppScope extends InheritedWidget {
   const AppScope({super.key, required this.services, required super.child});
 
@@ -80,7 +78,6 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope oldWidget) => services != oldWidget.services;
 }
 
-/// Akses status autentikasi yang reaktif.
 class AuthScope extends InheritedNotifier<AuthController> {
   const AuthScope({
     super.key,
@@ -106,7 +103,6 @@ class AuthScope extends InheritedNotifier<AuthController> {
   }
 }
 
-/// Akses keranjang yang reaktif.
 class CartScope extends InheritedNotifier<CartController> {
   const CartScope({
     super.key,

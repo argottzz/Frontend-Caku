@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Search bar bersama agar bentuk, tinggi, dan ikonnya identik di seluruh
-/// halaman (Beranda, Katalog, dan Kelola Barang).
 class CakuSearchField extends StatelessWidget {
   const CakuSearchField({
     super.key,

@@ -11,7 +11,6 @@ import '../../widgets/app_snack.dart';
 import 'payment_success_screen.dart';
 import '../../widgets/caku_app_bar.dart';
 
-/// Layar pemindai QR pembayaran (mode kamera langsung + mode galeri).
 class ScanQrPaymentScreen extends StatefulWidget {
   const ScanQrPaymentScreen({super.key});
 
@@ -70,9 +69,6 @@ class _ScanQrPaymentScreenState extends State<ScanQrPaymentScreen> {
 
   Future<void> _pickFromGallery() async {
     if (_handled || _analyzing) return;
-    // Plugin mobile_scanner untuk web tidak mengimplementasikan analyzeImage()
-    // (selalu melempar UnsupportedError), jadi QR dari galeri hanya bisa dibaca
-    // di Android/iOS. Di web cukup arahkan pengguna memakai kamera.
     if (kIsWeb) {
       AppSnack.info(
         context,

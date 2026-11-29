@@ -21,14 +21,6 @@ import 'item_form_screen.dart' show ItemFormScreen;
 import 'items_screen.dart';
 import 'reports_screen.dart';
 
-/// Dashboard admin: dua tab dalam satu halaman.
-///
-/// * **Ringkasan** — kondisi operasional hari ini (`GET /reports/summary`).
-/// * **Laporan** — rekap dengan filter tanggal dan status.
-///
-/// Dulu keduanya dua halaman terpisah dengan header yang sama; sekarang
-/// header dan pemilih tab dipakai bersama, isi tiap tab tetap di file
-/// masing-masing.
 class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({
     super.key,
@@ -37,10 +29,8 @@ class AdminDashboardScreen extends StatefulWidget {
     this.initialTab = 0,
   });
 
-  /// Sumber data opsional untuk pengujian; produksi memakai [ReportService].
   final Future<ReportData> Function()? loadReport;
 
-  /// 0 = Ringkasan, 1 = Laporan.
   final int initialTab;
   final Future<ReportData> Function({
     DateTime? startDate,
@@ -68,10 +58,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     _reportsVisited = _tab == _reportsTab;
   }
 
-  /// Tab laporan baru dibangun setelah pertama kali dibuka, supaya dashboard
-  /// tidak memanggil API laporan sebelum admin membutuhkannya. Setelah itu
-  /// widget tetap hidup sehingga filter tanggal tidak hilang saat berpindah
-  /// tab.
   bool _reportsVisited = false;
 
   void _selectTab(int index) {
@@ -114,7 +100,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 }
 
-/// Pemilih tab "Ringkasan" / "Laporan" di bawah header admin.
 class _DashboardTabs extends StatelessWidget {
   const _DashboardTabs({required this.selected, required this.onSelect});
 
@@ -191,8 +176,6 @@ class _TabButton extends StatelessWidget {
             ),
             child: LayoutBuilder(
               builder: (context, constraints) {
-                // Di layar sangat sempit ikon dilepas agar label tab tetap
-                // terbaca utuh tanpa terpotong elipsis.
                 final showIcon = constraints.maxWidth >= 150;
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -224,8 +207,6 @@ class _TabButton extends StatelessWidget {
   }
 }
 
-/// Isi tab Ringkasan: tugas tertunda, statistik, pendapatan, inventaris,
-/// transaksi terbaru, dan aksi cepat.
 class DashboardSummaryTab extends StatefulWidget {
   const DashboardSummaryTab({
     super.key,
@@ -235,7 +216,6 @@ class DashboardSummaryTab extends StatefulWidget {
 
   final Future<ReportData> Function()? loadReport;
 
-  /// Membuka tab Laporan pada halaman yang sama.
   final VoidCallback onOpenReports;
 
   @override
@@ -278,8 +258,6 @@ class _DashboardSummaryTabState extends State<DashboardSummaryTab> {
       int totalItems = 0;
       int pendingApplications = 0;
       if (services != null) {
-        // Statistik pendukung; kegagalannya tidak boleh menggagalkan
-        // ringkasan utama yang sudah berhasil dimuat.
         try {
           final page = await services.catalog.items(limit: 1);
           totalItems = page.pagination?.total ?? page.items.length;
@@ -762,7 +740,6 @@ class _QuickActionChip extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  /// Jumlah pengajuan baru; badge hanya tampil bila lebih dari nol.
   final int badgeCount;
 
   @override

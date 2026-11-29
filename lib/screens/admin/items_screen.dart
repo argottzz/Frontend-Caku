@@ -20,11 +20,6 @@ import '../../widgets/state_views.dart';
 import 'categories_screen.dart';
 import 'item_form_screen.dart';
 
-/// Daftar barang admin: cari, filter kategori, tambah, ubah, hapus.
-///
-/// Pengelolaan kategori punya layar sendiri ([CategoriesScreen]); ikon di app
-/// bar membukanya, dan daftar kategori di layar ini dimuat ulang setelah
-/// kembali agar filter serta form barang memakai data terbaru.
 class ItemsScreen extends StatefulWidget {
   const ItemsScreen({super.key});
 
@@ -68,7 +63,7 @@ class _ItemsScreenState extends State<ItemsScreen> {
       if (!mounted) return;
       setState(() => _categories = categories);
     } on ApiException {
-      // Kategori bersifat pelengkap.
+      // ignore: empty_catches
     }
   }
 
@@ -147,8 +142,6 @@ class _ItemsScreenState extends State<ItemsScreen> {
     }
   }
 
-  /// Membuka Manajemen Kategori lalu menyegarkan kategori dan barang, karena
-  /// perubahan nama kategori ikut memengaruhi label pada daftar barang.
   Future<void> _openCategories() async {
     await Navigator.of(
       context,
@@ -188,8 +181,6 @@ class _ItemsScreenState extends State<ItemsScreen> {
     return Scaffold(
       appBar: CakuAppBar(
         title: 'Kelola barang',
-        // ItemsScreen adalah tab shell admin, tetapi juga dibuka sebagai rute
-        // dari aksi cepat dashboard; sediakan jalan kembali saat itu terjadi.
         showBack: Navigator.of(context).canPop(),
         actions: [
           IconButton(

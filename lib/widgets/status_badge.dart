@@ -109,7 +109,6 @@ class StockBadge extends StatelessWidget {
   }
 }
 
-/// Badge status Permohonan Admin (`pending`/`approved`/`rejected`).
 class ApplicationStatusBadge extends StatelessWidget {
   const ApplicationStatusBadge({
     super.key,
@@ -117,7 +116,6 @@ class ApplicationStatusBadge extends StatelessWidget {
     this.dense = true,
   });
 
-  /// Nilai mentah dari API; `null` atau tak dikenal ditampilkan apa adanya.
   final String? status;
   final bool dense;
 
