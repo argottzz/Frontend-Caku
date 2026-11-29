@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
 
-/// Dialog konfirmasi dua tombol dengan hasil boolean.
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,

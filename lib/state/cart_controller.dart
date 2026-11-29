@@ -11,8 +11,6 @@ class CartLine {
   double get subtotal => item.hargaSewaHarian * quantity;
 }
 
-/// Keranjang sisi klien. Backend tidak menyediakan endpoint keranjang;
-/// stok final tetap divalidasi server saat pengajuan rental dibuat.
 class CartController extends ChangeNotifier {
   final List<CartLine> _lines = [];
 
@@ -33,7 +31,6 @@ class CartController extends ChangeNotifier {
     return 0;
   }
 
-  /// Menambah satu unit. Mengembalikan `false` bila stok tidak mencukupi.
   bool add(Item item) {
     final line = _lineFor(item.id);
     if (line == null) {

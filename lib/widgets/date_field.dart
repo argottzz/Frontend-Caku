@@ -5,7 +5,6 @@ import '../core/theme/app_theme.dart';
 import '../core/utils/formatters.dart';
 import 'form_widgets.dart';
 
-/// Pemilih tanggal bergaya field, dipakai di Keranjang dan Checkout.
 class DateField extends StatelessWidget {
   const DateField({
     super.key,

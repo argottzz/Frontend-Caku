@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Label konsisten di atas isian.
 class FieldLabel extends StatelessWidget {
   const FieldLabel({
     super.key,
@@ -54,7 +53,6 @@ class FieldLabel extends StatelessWidget {
   }
 }
 
-/// Kartu ringkasan berjudul.
 class SummaryCard extends StatelessWidget {
   const SummaryCard({
     super.key,
@@ -91,7 +89,6 @@ class SummaryCard extends StatelessWidget {
   }
 }
 
-/// Pasangan ikon + teks kecil untuk metadata.
 class MetaText extends StatelessWidget {
   const MetaText({
     super.key,

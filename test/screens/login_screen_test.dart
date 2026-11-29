@@ -30,7 +30,6 @@ void main() {
     expect(find.text('Kata sandi'), findsOneWidget);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
     expect(find.text('Daftar'), findsOneWidget);
-    // Login adalah halaman pertama, jadi tidak ada tombol kembali.
     expect(find.widgetWithText(TextButton, 'Kembali'), findsNothing);
   });
 
@@ -93,8 +92,6 @@ void main() {
     await tester.pumpWidget(wrap(const RegisterScreen()));
 
     expect(find.text('Buat akun CAKU'), findsOneWidget);
-    // Tidak ada halaman sebelumnya, jadi tombol kembali tidak ditampilkan
-    // agar tidak menjadi tombol yang tidak berefek.
     expect(find.widgetWithText(TextButton, 'Kembali'), findsNothing);
   });
 }

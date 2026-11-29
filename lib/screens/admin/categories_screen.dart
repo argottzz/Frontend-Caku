@@ -13,15 +13,9 @@ import '../../widgets/feedback_dialog.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 
-/// Manajemen Kategori untuk admin: daftar, tambah, ubah nama, dan hapus.
-///
-/// Semua data berasal dari API (`GET/POST/PATCH/DELETE /categories`).
-/// Kategori yang masih dipakai barang ditolak backend dengan `409`; halaman
-/// ini menampilkan penjelasan tersebut apa adanya, tanpa mengubah data barang.
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key, this.loadCategories});
 
-  /// Sumber data opsional untuk pengujian; produksi memakai [CatalogService].
   final Future<List<Category>> Function()? loadCategories;
 
   @override
@@ -130,8 +124,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     } on ApiException catch (error) {
       if (!mounted) return;
 
-      // Backend menolak dengan 409 ketika kategori masih dipakai barang.
-      // Penjelasan ditampilkan sebagai dialog agar tidak terlewat.
       if (error.isConflict) {
         await showFeedbackDialog(
           context,
@@ -253,7 +245,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 }
 
-/// Satu baris kategori: ikon, nama, tombol ubah, dan tombol hapus.
 class _CategoryRow extends StatelessWidget {
   const _CategoryRow({
     required this.category,
@@ -325,8 +316,6 @@ class _CategoryRow extends StatelessWidget {
   }
 }
 
-/// Dialog tambah/ubah kategori. Mengembalikan nama yang sudah di-trim,
-/// atau `null` bila dibatalkan.
 class _CategoryFormDialog extends StatefulWidget {
   const _CategoryFormDialog({this.category});
 

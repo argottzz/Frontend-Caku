@@ -3,15 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Bottom navigation bar utama (customer & admin) berbentuk floating pill.
-///
-/// Memakai [NavigationBar] milik Flutter agar touch target, splash, dan
-/// aksesibilitas tetap bawaan; hanya tampilannya yang disesuaikan. Theme
-/// `navigationBarTheme` di [AppTheme] sengaja tidak dipakai karena bar ini
-/// membungkusnya dengan container melayang.
-///
-/// Jika [featuredIndex] diisi, destinasi tersebut ditampilkan sebagai tombol
-/// bundar yang terangkat di tengah bar (dipakai untuk tab Profil customer).
 class CakuBottomNav extends StatelessWidget {
   const CakuBottomNav({
     super.key,
@@ -25,7 +16,6 @@ class CakuBottomNav extends StatelessWidget {
   final ValueChanged<int> onDestinationSelected;
   final List<NavigationDestination> destinations;
 
-  /// Indeks destinasi yang ditonjolkan; `null` memakai bar biasa.
   final int? featuredIndex;
 
   @override
@@ -120,8 +110,6 @@ class CakuBottomNav extends StatelessWidget {
     final destination = destinations[featured];
     final isSelected = selectedIndex == featured;
 
-    // Ruang ekstra di atas bar memberi tempat tombol terangkat agar tidak
-    // terpotong dan tetap bisa disentuh.
     return SafeArea(
       top: false,
       child: SizedBox(
@@ -154,7 +142,6 @@ class CakuBottomNav extends StatelessWidget {
   }
 }
 
-/// Tab utama yang terangkat: lingkaran Primary + label tebal.
 class _FeaturedTab extends StatelessWidget {
   const _FeaturedTab({
     required this.destination,

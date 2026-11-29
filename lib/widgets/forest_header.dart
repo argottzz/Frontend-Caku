@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Header bergambar hutan dengan gradien hijau pinus.
-///
-/// Hanya dipakai di Beranda sebagai header pembuka; halaman lain memakai
-/// [CakuAppBar] biasa. Jika foto gagal dimuat, gradien pinus tetap tampil
-/// sehingga teks putih tidak pernah kehilangan kontras.
 class ForestHeader extends StatelessWidget {
   const ForestHeader({
     super.key,
@@ -24,18 +19,14 @@ class ForestHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// Teks kecil di atas judul (mis. sapaan atau label role).
   final String? eyebrow;
   final List<Widget> actions;
   final double height;
 
-  /// Mode hero: judul lebih besar untuk beranda.
   final bool hero;
 
-  /// Sudut bawah membulat agar menyatu dengan konten berikutnya.
   final bool rounded;
 
-  /// Konten tambahan di bawah judul (mis. kolom pencarian).
   final Widget? child;
 
   @override
@@ -60,7 +51,6 @@ class ForestHeader extends StatelessWidget {
               errorBuilder: (context, error, stack) =>
                   const ColoredBox(color: AppColors.forest),
             ),
-            // Gradien gelap dari bawah agar judul putih selalu terbaca.
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -145,8 +135,6 @@ class ForestHeader extends StatelessWidget {
   }
 }
 
-/// Tombol aksi bulat di atas [ForestHeader]: lingkaran Surface dengan ikon
-/// Primary, plus badge jumlah pada pojok kanan atas.
 class ForestHeaderAction extends StatelessWidget {
   const ForestHeaderAction({
     super.key,

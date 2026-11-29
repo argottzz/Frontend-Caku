@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Gambar produk dari URL Cloudinary, dengan placeholder merek bila kosong
-/// atau gagal dimuat. Tidak pernah memakai foto contoh hardcoded.
 class ItemImage extends StatelessWidget {
   const ItemImage({
     super.key,

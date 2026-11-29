@@ -18,8 +18,6 @@ import '../../widgets/state_views.dart';
 import '../../widgets/status_badge.dart';
 import '../customer/payment_qr_screen.dart';
 
-/// Detail satu transaksi sewa. Customer dapat membatalkan pengajuan pending;
-/// admin dapat memproses status dan pengembalian.
 class RentalDetailScreen extends StatefulWidget {
   const RentalDetailScreen({super.key, required this.rentalId});
 
@@ -335,8 +333,6 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    // Instruksi mengikuti status, tepat di bawah status agar
-                    // tidak perlu dicari (desain.md §8.10).
                     _StatusGuidance(rental: rental, isAdmin: isAdmin),
                     if (isAdmin) ...[
                       const Divider(height: AppSpacing.xl),
@@ -632,11 +628,6 @@ class _RentalDetailScreenState extends State<RentalDetailScreen> {
   }
 }
 
-/// Instruksi singkat sesuai status transaksi (`desain.md` §8.10).
-///
-/// Hanya memakai data yang benar-benar tersedia: tanggal mulai untuk status
-/// disetujui, tanpa mengarang alamat pengambilan atau menyatakan barang sudah
-/// diterima customer.
 class _StatusGuidance extends StatelessWidget {
   const _StatusGuidance({required this.rental, required this.isAdmin});
 

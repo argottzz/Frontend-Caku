@@ -19,8 +19,6 @@ import '../../widgets/state_views.dart';
 import 'payment_qr_screen.dart';
 import '../shared/rental_detail_screen.dart';
 
-/// Pengajuan sewa: pilih periode, tinjau rincian, unggah bukti transfer, lalu
-/// kirim `POST /rentals` sebagai multipart.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({
     super.key,
@@ -29,7 +27,6 @@ class CheckoutScreen extends StatefulWidget {
     this.initialEnd,
   });
 
-  /// Dipanggil setelah pengajuan berhasil agar daftar sewa dapat dimuat ulang.
   final VoidCallback? onRentalCreated;
   final DateTime? initialStart;
   final DateTime? initialEnd;

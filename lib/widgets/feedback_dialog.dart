@@ -3,10 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Modal feedback terpusat (sukses / gagal) dengan backdrop gelap.
-///
-/// Dipakai untuk alur yang butuh konfirmasi visual sebelum berpindah layar.
-/// Pesan tetap berasal dari sistem; modal ini hanya menampilkannya.
 Future<void> showFeedbackDialog(
   BuildContext context, {
   required String title,

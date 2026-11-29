@@ -49,7 +49,6 @@ void main() {
     expect(find.text('Admin'), findsOneWidget);
     expect(find.text('admin@caku.test'), findsOneWidget);
     expect(find.text('+ Tambahkan nomor telepon'), findsOneWidget);
-    // Aksi foto dipadatkan ke ikon kamera, bukan baris tombol.
     expect(find.byTooltip('Tambah foto profil'), findsOneWidget);
     expect(find.text('Ubah foto'), findsNothing);
     expect(find.text('Hapus foto'), findsNothing);
@@ -67,7 +66,6 @@ void main() {
     expect(find.text('Permohonan Admin'), findsOneWidget);
     expect(find.text('Kelola Kategori Barang'), findsOneWidget);
     expect(find.text('Aturan & Ketentuan Sewa'), findsOneWidget);
-    // Laporan pendapatan sudah ada sebagai tab Dashboard.
     expect(find.text('Laporan Pendapatan'), findsNothing);
 
     expect(find.text('Pengaturan Akun'), findsOneWidget);
@@ -135,7 +133,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Teks panjang dipotong elipsis, bukan meluap.
       expect(find.text('Administrator Caku'), findsOneWidget);
       expect(find.text('2 Baru'), findsOneWidget);
       expect(find.text('Manajemen & Operasional'), findsOneWidget);
@@ -154,7 +151,6 @@ void main() {
     expect(find.text('Kelola Kategori Barang'), findsNothing);
     expect(find.text('Permohonan Menjadi Admin'), findsOneWidget);
     expect(find.text('Syarat & Ketentuan Sewa'), findsOneWidget);
-    // Nomor telepon yang sudah ada ditampilkan terformat, bukan ajakan isi.
     expect(find.text('0857-3737-2213'), findsOneWidget);
   });
 }

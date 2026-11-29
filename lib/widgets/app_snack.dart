@@ -52,8 +52,6 @@ abstract final class AppSnack {
               ? SnackBarAction(
                   label: actionLabel,
                   onPressed: () {
-                    // Tutup lebih dulu agar snack bar tidak tersangkut bila
-                    // aksi gagal (mis. context layar asal sudah dilepas).
                     messenger.hideCurrentSnackBar(
                       reason: SnackBarClosedReason.action,
                     );
@@ -61,9 +59,6 @@ abstract final class AppSnack {
                   },
                 )
               : null,
-          // Sejak Flutter 3.44 snack bar yang punya aksi bertahan terus bila
-          // `persist` tidak diatur. Semua snack bar di aplikasi ini harus
-          // hilang sendiri setelah durasi tampil.
           persist: false,
           duration: const Duration(seconds: 3),
         ),

@@ -6,7 +6,6 @@ import '../../widgets/app_buttons.dart';
 import '../../widgets/caku_app_bar.dart';
 import '../../widgets/layout.dart';
 
-/// Layar konfirmasi pembayaran QR berhasil.
 class PaymentSuccessScreen extends StatelessWidget {
   const PaymentSuccessScreen({super.key});
 

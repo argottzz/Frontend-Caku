@@ -18,7 +18,6 @@ Item _item(int id) {
   );
 }
 
-/// Grid dengan lebar area tertentu, seperti yang dipakai Beranda/Katalog.
 Widget _grid(double width, {double textScale = 1.0}) {
   return MaterialApp(
     theme: AppTheme.light,
@@ -39,10 +38,6 @@ Widget _grid(double width, {double textScale = 1.0}) {
 }
 
 void main() {
-  // Kartu produk dulu memakai mainAxisExtent tetap 292 px. Karena foto memakai
-  // AspectRatio 4:3, kartu pada layar lebar kehabisan ruang teks dan overflow
-  // (terukur 65 px pada 600 px dan 88 px pada 1024 px). Test ini menjaga agar
-  // delegate tetap menghitung tinggi dari lebar kolom.
   for (final width in <double>[320, 360, 412, 600, 768, 1024, 1440]) {
     testWidgets('kartu produk tidak overflow pada lebar ${width.toInt()}px', (
       tester,
@@ -81,7 +76,6 @@ void main() {
   test('layar lebar menambah kolom, bukan melebarkan kartu', () {
     final delegate = itemGridDelegateFor(1024);
     expect(delegate.crossAxisCount, greaterThan(2));
-    // Lebar kartu dijaga di sekitar target agar tidak melebar berlebihan.
     expect(delegate.mainAxisExtent, lessThan(400));
   });
 }

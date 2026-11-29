@@ -127,8 +127,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return AuthShell(
       title: 'Buat akun CAKU',
       subtitle: 'Daftar sebagai penyewa untuk mengajukan sewa alat camping.',
-      // Halaman ini dibuka dari Login, jadi pengguna harus bisa kembali
-      // dengan tombol yang terlihat, bukan hanya gestur/back sistem.
       onBack: _loading || !Navigator.of(context).canPop()
           ? null
           : () => Navigator.of(context).pop(),

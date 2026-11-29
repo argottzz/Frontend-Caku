@@ -82,8 +82,6 @@ void main() {
     await _openDetail(tester);
     await _addToCart(tester);
 
-    // Kembali ke layar sebelumnya; snack bar tetap tampil karena berada di
-    // ScaffoldMessenger akar.
     await tester.tap(find.byTooltip('Kembali'));
     await tester.pumpAndSettle();
 
@@ -92,8 +90,6 @@ void main() {
       findsOneWidget,
     );
 
-    // Panggil aksi seperti saat tombol "Lihat" ditekan. Layar detail sudah
-    // dilepas, jadi aksi tidak boleh memakai context milik State-nya lagi.
     tester.widget<SnackBarAction>(find.byType(SnackBarAction)).onPressed();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));

@@ -151,7 +151,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Tab laporan belum dibangun sebelum dibuka.
     expect(find.text('Ringkasan laporan'), findsNothing);
 
     await tester.tap(find.text('Laporan'));

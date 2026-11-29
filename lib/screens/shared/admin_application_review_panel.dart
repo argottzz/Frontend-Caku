@@ -12,11 +12,6 @@ import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_badge.dart';
 
-/// Panel review satu Permohonan Admin: identitas pemohon, status, riwayat
-/// peninjauan, dan tombol Setujui/Tolak.
-///
-/// Dulu halaman Detail Permohonan tersendiri; sekarang ditampilkan di dalam
-/// [AdminApplicationsScreen] agar daftar dan detail berbagi satu halaman.
 class ApplicationReviewPanel extends StatefulWidget {
   const ApplicationReviewPanel({
     super.key,
@@ -26,7 +21,6 @@ class ApplicationReviewPanel extends StatefulWidget {
 
   final int applicationId;
 
-  /// Dipanggil setelah permohonan disetujui/ditolak agar daftar dimuat ulang.
   final VoidCallback? onReviewed;
 
   @override

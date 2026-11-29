@@ -3,7 +3,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../network/api_client.dart';
 
-/// Membaca gambar dari galeri/kamera dan menyiapkannya untuk multipart.
 class ImagePickerHelper {
   ImagePickerHelper._();
 

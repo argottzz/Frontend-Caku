@@ -6,8 +6,6 @@ import '../core/theme/app_theme.dart';
 import '../core/utils/image_picker_helper.dart';
 import '../core/network/api_client.dart';
 
-/// Pemilih gambar dengan pratinjau. Dipakai untuk foto barang dan bukti
-/// transfer. Validasi ukuran/format dilakukan sebelum unggah.
 class ImageSourceField extends StatefulWidget {
   const ImageSourceField({
     super.key,
@@ -327,7 +325,6 @@ class _ImageSourceFieldState extends State<ImageSourceField> {
       );
     }
 
-    // Filled state
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -499,7 +496,6 @@ class _ImageSourceFieldState extends State<ImageSourceField> {
 }
 
 
-/// Pratinjau gambar layar penuh dengan pinch-to-zoom.
 void showImagePreview(BuildContext context, ImageProvider imageProvider) {
   showDialog<void>(
     context: context,

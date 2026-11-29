@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Kerangka konten responsif: nyaman di ponsel dan tidak melebar di web.
 class ResponsiveFrame extends StatelessWidget {
   const ResponsiveFrame({
     super.key,
@@ -33,7 +32,6 @@ class ResponsiveFrame extends StatelessWidget {
   }
 }
 
-/// Latar bertema untuk layar autentikasi dan status kosong.
 class BrandBackdrop extends StatelessWidget {
   const BrandBackdrop({super.key, required this.child});
 
@@ -63,8 +61,6 @@ class SectionHeader extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  /// Versi ringkas: judul 15px tanpa jarak bawah tambahan, untuk blok dalam
-  /// kartu atau daftar padat.
   final bool dense;
 
   @override
@@ -107,7 +103,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Baris label–nilai untuk ringkasan transaksi.
 class InfoRow extends StatelessWidget {
   const InfoRow({
     super.key,

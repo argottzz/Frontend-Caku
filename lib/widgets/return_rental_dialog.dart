@@ -16,7 +16,6 @@ class ReturnRentalInput {
   final String? catatan;
 }
 
-/// Dialog pemrosesan pengembalian barang oleh admin.
 Future<ReturnRentalInput?> showReturnRentalDialog(
   BuildContext context, {
   required DateTime tanggalMulai,

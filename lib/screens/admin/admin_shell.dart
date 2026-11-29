@@ -6,7 +6,6 @@ import 'items_screen.dart';
 import '../shared/profile_screen.dart';
 import '../shared/rentals_screen.dart';
 
-/// Kerangka navigasi utama admin: Dashboard, Barang, Transaksi, dan Profil.
 class AdminShell extends StatefulWidget {
   const AdminShell({super.key});
 

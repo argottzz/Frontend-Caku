@@ -6,7 +6,6 @@ import '../core/utils/formatters.dart';
 import '../models/rental.dart';
 import 'status_badge.dart';
 
-/// Ringkasan satu transaksi sewa untuk daftar customer maupun admin.
 class RentalCard extends StatelessWidget {
   const RentalCard({
     super.key,
@@ -29,7 +28,6 @@ class RentalCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Strip tipis hijau sebagai penanda kartu transaksi.
             Container(
               height: 4,
               decoration: const BoxDecoration(

@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 
-/// Logo resmi CAKU. Aset dipakai apa adanya: tidak diwarnai ulang, tidak
-/// dipotong, dan tidak diregangkan.
 class CakuLogo extends StatelessWidget {
   const CakuLogo({
     super.key,
@@ -46,7 +44,6 @@ class CakuLogo extends StatelessWidget {
   }
 }
 
-/// Logo kecil untuk AppBar.
 class CakuLogoMark extends StatelessWidget {
   const CakuLogoMark({super.key, this.size = 34});
 

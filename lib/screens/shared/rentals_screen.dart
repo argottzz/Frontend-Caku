@@ -15,14 +15,11 @@ import '../../widgets/status_filter_bar.dart';
 import '../customer/cart_screen.dart';
 import 'rental_detail_screen.dart';
 
-/// Daftar transaksi sewa. Customer melihat miliknya sendiri; mode admin
-/// menampilkan seluruh transaksi untuk diproses.
 class RentalsScreen extends StatefulWidget {
   const RentalsScreen({super.key, this.adminMode = false, this.initialStatus});
 
   final bool adminMode;
 
-  /// Filter status awal, dipakai saat dibuka dari kartu dashboard admin.
   final RentalStatus? initialStatus;
 
   @override

@@ -1,4 +1,3 @@
-/// Pembacaan nilai JSON yang toleran terhadap tipe dari backend.
 abstract final class Json {
   static int asInt(Object? value, [int fallback = 0]) {
     if (value is int) return value;

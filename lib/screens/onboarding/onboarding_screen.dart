@@ -6,7 +6,6 @@ import '../../screens/auth/login_screen.dart';
 import '../../state/app_scope.dart';
 import '../../widgets/app_buttons.dart';
 
-/// Layar onboarding CAKU (3 halaman) sesuai `desain.md`.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -15,7 +14,7 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  int _index = 0; // ignore: prefer_final_fields
+  int _index = 0;
 
   static const List<_OnboardingPage> _pages = <_OnboardingPage>[
     _OnboardingPage(
@@ -108,8 +107,6 @@ class _FullBleedOnboarding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
-    // Hero lebih tinggi dari 54% (desain) tetapi tidak melewati 60% agar ruang
-    // teks + CTA tetap lapang di layar pendek.
     final heroHeight = height * 0.58;
     final topInset = MediaQuery.of(context).padding.top;
 
@@ -137,8 +134,6 @@ class _FullBleedOnboarding extends StatelessWidget {
               ),
             ),
           ),
-          // Overlay pinus: menggelapkan bawah foto agar teks putih dan transisi
-          // ke latar mint terbaca tanpa kehilangan nuansa hutan.
           Positioned(
             top: 0,
             left: 0,
@@ -163,7 +158,6 @@ class _FullBleedOnboarding extends StatelessWidget {
               ),
             ),
           ),
-          // Bar aksi atas: kembali (halaman 2 ke atas) di kiri, lewatkan di kanan.
           Positioned(
             top: topInset + AppSpacing.sm,
             left: AppSpacing.screen,
@@ -240,7 +234,6 @@ class _FullBleedOnboarding extends StatelessWidget {
   }
 }
 
-/// Tombol lingkaran kecil di atas hero (tombol kembali halaman 1–2).
 class _CircleTopButton extends StatelessWidget {
   const _CircleTopButton({
     required this.icon,
@@ -360,7 +353,6 @@ class _TitleWithKeyword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Warnai kata kunci dan tambahkan garis lengkung aksen tipis.
     final parts = title.split(keyword);
     return Column(
       children: [

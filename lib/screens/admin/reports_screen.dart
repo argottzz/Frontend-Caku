@@ -21,15 +21,9 @@ import '../../widgets/status_badge.dart';
 import '../../widgets/status_filter_bar.dart';
 import '../shared/rental_detail_screen.dart';
 
-/// Isi tab Laporan pada [AdminDashboardScreen].
-///
-/// Urutannya: filter status, filter tanggal, ringkasan hasil filter, lalu
-/// daftar transaksi yang dipadatkan agar lebih banyak baris terlihat dalam
-/// satu layar.
 class ReportsTab extends StatefulWidget {
   const ReportsTab({super.key, this.loadReports});
 
-  /// Sumber data opsional untuk pengujian.
   final Future<ReportData> Function({
     DateTime? startDate,
     DateTime? endDate,
@@ -188,7 +182,6 @@ class _ReportsTabState extends State<ReportsTab> {
     _load(reset: true);
   }
 
-  /// Menghapus hanya filter tanggal; filter status tetap seperti yang dipilih.
   void _resetDates() {
     setState(() {
       _start = null;
@@ -420,7 +413,6 @@ class _ReportsTabState extends State<ReportsTab> {
   }
 }
 
-/// Kartu filter tanggal. Tombol Reset hanya tampil saat tanggal dipilih.
 class _FilterCard extends StatelessWidget {
   const _FilterCard({
     required this.start,
@@ -595,8 +587,6 @@ class _DateChip extends StatelessWidget {
   }
 }
 
-/// Kartu hasil kalkulasi filter: berlatar hijau lembut agar berbeda dari
-/// kartu input di atasnya.
 class _ReportSummaryCard extends StatelessWidget {
   const _ReportSummaryCard({required this.summary, required this.onExport});
 
@@ -675,9 +665,6 @@ class _ReportSummaryCard extends StatelessWidget {
   }
 }
 
-/// Kartu transaksi ringkas untuk daftar hasil filter: nomor & status, tanggal
-/// sewa & jumlah barang, lalu total bayar. Identitas penyewa hanya tampil di
-/// halaman detail.
 class _ReportRentalCard extends StatelessWidget {
   const _ReportRentalCard({
     super.key,
