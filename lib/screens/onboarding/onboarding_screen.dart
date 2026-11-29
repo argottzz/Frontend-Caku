@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../state/app_scope.dart';
 import '../../widgets/app_buttons.dart';
+import '../../widgets/caku_app_bar.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -247,22 +248,7 @@ class _CircleTopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.white.withValues(alpha: 0.92),
-      shape: const CircleBorder(),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: Tooltip(
-          message: tooltip,
-          child: SizedBox(
-            width: 40,
-            height: 40,
-            child: Icon(icon, size: 20, color: AppColors.forest),
-          ),
-        ),
-      ),
-    );
+    return CakuCircleButton(icon: icon, tooltip: tooltip, onTap: onTap);
   }
 }
 
