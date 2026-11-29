@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:caku_app/core/network/api_exception.dart';
+import 'package:caku_app/data/settings_service.dart';
 import 'package:caku_app/models/item.dart';
 import 'package:caku_app/models/rental.dart';
 import 'package:caku_app/models/report.dart';
@@ -100,5 +101,79 @@ void main() {
     );
     expect(error.fieldError('jumlah'), 'Jumlah minimal 1');
     expect(error.fieldError('email'), isNull);
+  });
+
+  test('Item dapat diserialisasi ulang tanpa kehilangan data', () {
+    final item = Item(
+      id: 9,
+      idKategori: 3,
+      namaKategori: 'Perlengkapan Tidur',
+      nama: 'Sleeping Bag',
+      deskripsi: 'Nyaman sampai 5 derajat',
+      imageUrl: 'https://res.cloudinary.com/demo/sleeping-bag.png',
+      stok: 6,
+      hargaSewaHarian: 25000,
+      dendaHarian: 5000,
+      originalPrice: 300000,
+    );
+
+    final restored = Item.fromJson(jsonDecode(jsonEncode(item.toJson())));
+
+    expect(restored.id, item.id);
+    expect(restored.idKategori, item.idKategori);
+    expect(restored.namaKategori, item.namaKategori);
+    expect(restored.nama, item.nama);
+    expect(restored.deskripsi, item.deskripsi);
+    expect(restored.imageUrl, item.imageUrl);
+    expect(restored.stok, item.stok);
+    expect(restored.hargaSewaHarian, item.hargaSewaHarian);
+    expect(restored.dendaHarian, item.dendaHarian);
+    expect(restored.originalPrice, item.originalPrice);
+  });
+
+  test('Rental membaca rejection_reason dari backend', () {
+    final rental = Rental.fromJson({
+      'id_rental': 5,
+      'id_user': 2,
+      'nama_user': 'Customer Caku',
+      'email_user': 'customer@caku.test',
+      'tanggal_mulai': '2026-11-17',
+      'tanggal_selesai': '2026-11-19',
+      'durasi_hari': 2,
+      'status': 'rejected',
+      'rejection_reason': '  Bukti transfer tidak valid  ',
+      'jumlah_item': 1,
+      'total_sewa': '100000.00',
+      'hari_terlambat': 0,
+      'total_denda': '0.00',
+      'total_bayar': '100000.00',
+      'items': const [],
+    });
+
+    expect(rental.status, RentalStatus.rejected);
+    expect(rental.rejectionReason, 'Bukti transfer tidak valid');
+  });
+
+  test('PaymentSettings membaca rekening dari API', () {
+    final settings = PaymentSettings.fromJson({
+      'bank_name': ' BCA ',
+      'bank_account_number': '1234567890',
+      'bank_account_holder': 'CAKU Outdoor',
+    });
+
+    expect(settings.bankName, 'BCA');
+    expect(settings.accountNumber, '1234567890');
+    expect(settings.accountHolder, 'CAKU Outdoor');
+    expect(settings.isComplete, isTrue);
+  });
+
+  test('PaymentSettings menandai rekening yang belum lengkap', () {
+    final settings = PaymentSettings.fromJson({
+      'bank_name': '',
+      'bank_account_number': '1234567890',
+      'bank_account_holder': '',
+    });
+
+    expect(settings.isComplete, isFalse);
   });
 }

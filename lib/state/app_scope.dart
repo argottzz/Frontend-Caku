@@ -7,6 +7,7 @@ import '../data/admin_application_service.dart';
 import '../data/catalog_service.dart';
 import '../data/rental_service.dart';
 import '../data/report_service.dart';
+import '../data/settings_service.dart';
 import '../data/user_service.dart';
 import 'auth_controller.dart';
 import 'cart_controller.dart';
@@ -22,6 +23,7 @@ class AppServices {
     required this.reports,
     required this.adminApplications,
     required this.users,
+    required this.settings,
   });
 
   factory AppServices.create() {
@@ -43,6 +45,7 @@ class AppServices {
       reports: ReportService(api),
       adminApplications: AdminApplicationService(api),
       users: UserService(api),
+      settings: SettingsService(api),
     );
   }
 
@@ -55,6 +58,7 @@ class AppServices {
   final ReportService reports;
   final AdminApplicationService adminApplications;
   final UserService users;
+  final SettingsService settings;
 }
 
 class AppScope extends InheritedWidget {

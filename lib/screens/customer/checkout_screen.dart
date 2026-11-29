@@ -6,6 +6,7 @@ import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatters.dart';
+import '../../data/settings_service.dart';
 import '../../state/app_scope.dart';
 import '../../state/cart_controller.dart';
 import '../../widgets/app_buttons.dart';
@@ -45,12 +46,52 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     _end = widget.initialEnd;
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_settingsLoaded) return;
+    _settingsLoaded = true;
+    _loadPaymentSettings();
+  }
+
+  Future<void> _loadPaymentSettings() async {
+    if (!_settingsLoading) {
+      setState(() {
+        _settingsLoading = true;
+        _settingsError = null;
+      });
+    }
+    try {
+      final settings = await AppScope.read(context).settings.payment();
+      if (!mounted) return;
+      setState(() {
+        _paymentSettings = settings;
+        _settingsError = null;
+      });
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() => _settingsError = error.message);
+    } catch (error) {
+      debugPrint('Pengaturan pembayaran error: $error');
+      if (!mounted) return;
+      setState(
+        () => _settingsError = 'Gagal memuat rekening tujuan. Coba lagi.',
+      );
+    } finally {
+      if (mounted) setState(() => _settingsLoading = false);
+    }
+  }
+
   DateTime? _start;
   DateTime? _end;
   FileUpload? _proof;
   FileUpload? _identityProof;
   String _paymentMethod = 'transfer';
   bool _submitting = false;
+  bool _settingsLoaded = false;
+  bool _settingsLoading = true;
+  PaymentSettings? _paymentSettings;
+  String? _settingsError;
   String? _startError;
   String? _endError;
   String? _proofError;
@@ -429,26 +470,32 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                      if (_paymentMethod == 'qr')
                        const SizedBox(height: AppSpacing.md),
                      if (_paymentMethod == 'transfer') ...[
-                       _BankInfoCard(total: estimatedTotal),
+                       _BankInfoCard(
+                         total: estimatedTotal,
+                         settings: _paymentSettings,
+                         loading: _settingsLoading,
+                         error: _settingsError,
+                         onRetry: _loadPaymentSettings,
+                       ),
                        const SizedBox(height: AppSpacing.md),
                      ],
-                     if (_paymentMethod == 'transfer')
-                       ImageSourceField(
-label: 'Bukti transfer',
-                      required: true,
-                      value: _proof,
-                      aspectRatio: 4 / 3,
-                      compact: true,
-                      helper:
-                          'JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB. '
-                          'Pastikan nominal dan tanggal transfer terlihat.',
-                      onChanged: (upload) {
-                        setState(() {
-                          _proof = upload;
-                          _proofError = null;
-                        });
-                      },
-                    ),
+                    if (_paymentMethod == 'transfer')
+                      ImageSourceField(
+                        label: 'Bukti transfer',
+                        required: true,
+                        value: _proof,
+                        aspectRatio: 4 / 3,
+                        compact: true,
+                        helper:
+                            'JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB. '
+                            'Pastikan nominal dan tanggal transfer terlihat.',
+                        onChanged: (upload) {
+                          setState(() {
+                            _proof = upload;
+                            _proofError = null;
+                          });
+                        },
+                      ),
                     if (_paymentMethod == 'transfer' && _proofError != null) ...[
                       const SizedBox(height: AppSpacing.xs),
                       Text(
@@ -606,13 +653,21 @@ class _PaymentMethodTab extends StatelessWidget {
 }
 
 class _BankInfoCard extends StatelessWidget {
-  const _BankInfoCard({required this.total});
+  const _BankInfoCard({
+    required this.total,
+    required this.settings,
+    required this.loading,
+    required this.error,
+    required this.onRetry,
+  });
 
   final double total;
+  final PaymentSettings? settings;
+  final bool loading;
+  final String? error;
+  final Future<void> Function() onRetry;
 
-  static const String _accountNumber = '1234567890';
-  static const String _accountName = 'CAKU Outdoor';
-  static const String _bank = 'BCA';
+  String get _accountNumber => settings?.accountNumber ?? '';
 
   @override
   Widget build(BuildContext context) {
@@ -634,45 +689,96 @@ class _BankInfoCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            '$_bank $_accountNumber ($_accountName)',
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.forest,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Nominal: ${Formatters.rupiah(total)}',
+          if (loading)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  SizedBox(width: AppSpacing.sm),
+                  Text(
+                    'Memuat rekening tujuan...',
+                    style: TextStyle(fontSize: 13),
+                  ),
+                ],
+              ),
+            )
+          else if (error != null)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  error!,
                   style: const TextStyle(
                     fontSize: 13,
+                    color: AppColors.error,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-              ),
-              TextButton.icon(
-                onPressed: () async {
-                  await Clipboard.setData(
-                    const ClipboardData(text: _accountNumber),
-                  );
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Nomor rekening disalin')),
-                    );
-                  }
-                },
-                icon: const Icon(Icons.copy_rounded, size: 16),
-                label: const Text('Salin'),
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
+                TextButton.icon(
+                  onPressed: () => onRetry(),
+                  icon: const Icon(Icons.refresh_rounded, size: 16),
+                  label: const Text('Muat ulang'),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                  ),
                 ),
+              ],
+            )
+          else if (settings == null || !settings!.isComplete)
+            const Text(
+              'Admin belum mengatur rekening tujuan. Hubungi admin sebelum '
+              'melakukan transfer.',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            )
+          else ...[
+            Text(
+              '${settings!.bankName} $_accountNumber '
+              '(${settings!.accountHolder})',
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.forest,
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Nominal: ${Formatters.rupiah(total)}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: _accountNumber),
+                    );
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Nomor rekening disalin'),
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 16),
+                  label: const Text('Salin'),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ],
       ),
     );

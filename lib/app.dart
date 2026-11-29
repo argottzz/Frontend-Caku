@@ -31,6 +31,7 @@ class _CakuAppState extends State<CakuApp> {
   Future<void> _prepare() async {
     await Future.wait([
       widget.services.auth.initialize(),
+      widget.services.cart.restore(),
       Future<void>.delayed(const Duration(milliseconds: 700)),
     ]);
   }
