@@ -120,12 +120,24 @@ class RentalCard extends StatelessWidget {
               ),
             ),
             if (rental.status == RentalStatus.pending &&
+                rental.metodePembayaran == 'transfer' &&
                 rental.buktiTransferUrl.isEmpty)
               const Text(
                 'Bukti belum ada',
                 style: TextStyle(
                   fontSize: 11,
                   color: AppColors.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            if (rental.status == RentalStatus.pending &&
+                rental.metodePembayaran == 'qr_code' &&
+                rental.paidAt != null)
+              const Text(
+                'Lunas via QR',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AppColors.success,
                   fontWeight: FontWeight.w600,
                 ),
               ),
