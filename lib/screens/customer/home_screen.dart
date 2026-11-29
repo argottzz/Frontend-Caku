@@ -9,6 +9,7 @@ import '../../models/category.dart';
 import '../../models/item.dart';
 import '../../state/app_scope.dart';
 import '../../widgets/caku_logo.dart';
+import '../../widgets/app_buttons.dart';
 import '../../widgets/caku_search_field.dart';
 import '../../widgets/category_strip.dart';
 import '../../widgets/forest_header.dart';
@@ -112,6 +113,256 @@ class _HomeScreenState extends State<HomeScreen> {
     ).push(MaterialPageRoute<void>(builder: (_) => const CartScreen()));
   }
 
+  void _showBannerSheet(int index) {
+    switch (index) {
+      case 0:
+        _showChecklistSheet();
+      case 1:
+        _showGuideSheet();
+      case 2:
+        _showTermsSheet();
+    }
+  }
+
+  void _showChecklistSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Checklist Perlengkapan Wajib Camping',
+                style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const Divider(),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Bingung mulai dari mana? Pastikan perlengkapan dasar ini sudah '
+                'masuk ke daftar sewamu:',
+                style: Theme.of(sheetContext).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              for (final line in const [
+                'Tenda & Shelter (Kapasitas sesuai tim)',
+                'Peralatan Masak & Makan (Kompor & nesting)',
+                'Penerangan & Listrik (Lampu tenda & senter)',
+                'Pakaian Hangat & Perlengkapan Pendukung',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        size: 20,
+                        color: AppColors.forest,
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: Text(
+                          line,
+                          style: Theme.of(sheetContext).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.lg),
+              PrimaryButton(
+                label: 'Lihat Semua Peralatan',
+                onPressed: () {
+                  Navigator.pop(sheetContext);
+                  _openCatalog();
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              TextButton(
+                onPressed: () => Navigator.pop(sheetContext),
+                child: const Text('Tutup'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showGuideSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Cara Mudah Menyewa Alat',
+                      style: Theme.of(sheetContext).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Tutup',
+                    onPressed: () => Navigator.pop(sheetContext),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const Divider(),
+              const SizedBox(height: AppSpacing.md),
+              for (final step in const [
+                (
+                  '1. Pilih Peralatan',
+                  'Cari tenda atau alat yang dibutuhkan & tentukan tanggal sewa.',
+                ),
+                (
+                  '2. Unggah Foto KTP',
+                  'Lampirkan foto KTP sebagai syarat jaminan sewa.',
+                ),
+                (
+                  '3. Bayar via QR Code',
+                  'Pindai kode QR pada menu Scan QR atau detail transaksi untuk '
+                      'konfirmasi otomatis.',
+                ),
+              ]) ...[
+                Text(
+                  step.$1,
+                  style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  step.$2,
+                  style: Theme.of(sheetContext).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              PrimaryButton(
+                label: 'Mengerti',
+                onPressed: () => Navigator.pop(sheetContext),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showTermsSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.lg,
+            AppSpacing.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Syarat & Ketentuan Penyewaan',
+                      style: Theme.of(sheetContext).textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Tutup',
+                    onPressed: () => Navigator.pop(sheetContext),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              const Divider(),
+              const SizedBox(height: AppSpacing.md),
+              for (final item in const [
+                (
+                  'Jaminan Identitas',
+                  'Penyewa wajib mengunggah foto KTP yang jelas dan membawa '
+                      'KTP asli saat pengambilan barang.',
+                ),
+                (
+                  'Batas Waktu Pengembalian',
+                  'Keterlambatan pengembalian alat dikenakan biaya tambahan '
+                      'sesuai tarif sewa harian.',
+                ),
+                (
+                  'Kerusakan & Kehilangan',
+                  'Penyewa bertanggung jawab atas kerusakan berat atau '
+                      'hilangnya komponen alat selama masa sewa.',
+                ),
+              ]) ...[
+                Text(
+                  '* ${item.$1}',
+                  style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  item.$2,
+                  style: Theme.of(sheetContext).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              PrimaryButton(
+                label: 'Saya Setuju',
+                onPressed: () => Navigator.pop(sheetContext),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = AuthScope.maybeOf(context)?.user;
@@ -204,7 +455,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () => _openCatalog(autofocus: true),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  _BannerCarousel(controller: _bannerController, assets: _bannerAssets),
+                  _BannerCarousel(
+                    controller: _bannerController,
+                    assets: _bannerAssets,
+                    onTap: _showBannerSheet,
+                  ),
                   const SizedBox(height: AppSpacing.lg),
                   if (_categories.isNotEmpty) ...[
                     const SectionHeader(title: 'Kategori'),
@@ -270,10 +525,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
 class _BannerCarousel extends StatelessWidget {
-  const _BannerCarousel({required this.controller, required this.assets});
+  const _BannerCarousel({
+    required this.controller,
+    required this.assets,
+    required this.onTap,
+  });
+
+  static const List<String> _titles = <String>[
+    'Checklist Perlengkapan Wajib Camping',
+    'Panduan Cara Sewa & Scan QR',
+    'Syarat & Ketentuan Penyewaan',
+  ];
 
   final PageController controller;
   final List<String> assets;
+  final void Function(int index) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -284,39 +550,42 @@ class _BannerCarousel extends StatelessWidget {
           child: PageView.builder(
             controller: controller,
             itemCount: assets.length,
-            itemBuilder: (context, index) => ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadius.lg),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    assets[index],
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                  ),
-                  Positioned(
-                    left: AppSpacing.md,
-                    bottom: AppSpacing.md,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.xs,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.forest.withValues(alpha: 0.78),
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                      ),
-                      child: const Text(
-                        'Paket Camping Akhir Pekan — Diskon 15%',
-                        style: TextStyle(
-                          color: AppColors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
+            itemBuilder: (context, index) => GestureDetector(
+              onTap: () => onTap(index),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      assets[index],
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                    ),
+                    Positioned(
+                      left: AppSpacing.md,
+                      bottom: AppSpacing.md,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.xs,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.forest.withValues(alpha: 0.78),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                        child: Text(
+                          _titles[index],
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
