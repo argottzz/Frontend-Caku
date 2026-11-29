@@ -17,6 +17,7 @@ import '../../widgets/confirm_dialog.dart';
 import '../../widgets/item_image.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/state_views.dart';
+import '../../widgets/status_badge.dart';
 import 'categories_screen.dart';
 import 'item_form_screen.dart';
 import '../shared/profile_screen.dart';
@@ -182,28 +183,30 @@ class _ItemsScreenState extends State<ItemsScreen> {
     return Scaffold(
       appBar: CakuAppBar(
         title: 'Kelola barang',
+        alignStart: true,
         showBack: Navigator.of(context).canPop(),
         actions: [
-          IconButton(
-            tooltip: 'Tambah barang',
-            onPressed: () => _openForm(),
-            icon: const Icon(Icons.add_rounded, size: 22),
-          ),
-          IconButton(
+          CakuAppBarAction(
             tooltip: 'Kelola kategori',
             onPressed: _openCategories,
-            icon: const Icon(Icons.category_outlined, size: 22),
+            icon: Icons.sell_outlined,
           ),
-          IconButton(
+          CakuAppBarAction(
             tooltip: 'Profil',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
             ),
-            icon: const Icon(Icons.person_outline_rounded, size: 22),
+            icon: Icons.person_outline_rounded,
           ),
         ],
       ),
-      floatingActionButton: null,
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Tambah barang',
+        onPressed: () => _openForm(),
+        backgroundColor: AppColors.forest,
+        foregroundColor: AppColors.white,
+        child: const Icon(Icons.add_rounded, size: 26),
+      ),
       body: RefreshIndicator(
         onRefresh: _refresh,
         color: AppColors.forest,
@@ -283,7 +286,8 @@ class _ItemsScreenState extends State<ItemsScreen> {
             ? 'Belum ada barang'
             : 'Tidak ada hasil',
         message: _searchController.text.isEmpty
-            ? 'Tambahkan barang pertama menggunakan tombol di bawah.'
+            ? 'Tambahkan barang pertama menggunakan tombol tambah di pojok '
+                  'kanan bawah.'
             : 'Coba kata kunci lain atau ubah kategori.',
         actionLabel: _searchController.text.isEmpty ? 'Tambah barang' : null,
         onAction: _searchController.text.isEmpty ? () => _openForm() : null,
@@ -396,21 +400,39 @@ class _AdminItemCard extends StatelessWidget {
                     color: AppColors.forest,
                   ),
                 ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  'Stok ${item.stok} · Denda '
-                  '${Formatters.rupiah(item.dendaHarian)}/hari',
-                  style: Theme.of(context).textTheme.bodySmall,
+                const SizedBox(height: AppSpacing.sm),
+                // Stok adalah angka yang paling sering dicek admin, jadi ia
+                // tampil sebagai badge berwarna, bukan menyatu di baris teks.
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    StockBadge(stock: item.stok),
+                    Text(
+                      'Denda ${Formatters.rupiah(item.dendaHarian)}/hari',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        height: 1.4,
+                        color: AppColors.textBody,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   item.originalPrice == null
                       ? 'Harga asli: belum diisi'
                       : 'Harga asli: ${Formatters.rupiah(item.originalPrice!)}',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.4,
+                    fontWeight: item.originalPrice == null
+                        ? FontWeight.w600
+                        : FontWeight.w400,
                     color: item.originalPrice == null
-                        ? AppColors.warning
-                        : AppColors.textSecondary,
+                        ? AppColors.warningText
+                        : AppColors.textBody,
                   ),
                 ),
               ],

@@ -48,10 +48,13 @@ class _AdminApplicationsScreenState extends State<AdminApplicationsScreen> {
             ? CakuAppBar(
                 title: 'Detail Permohonan',
                 showBack: true,
-                leading: IconButton(
-                  tooltip: 'Kembali ke daftar',
-                  onPressed: _closeDetail,
-                  icon: const Icon(Icons.arrow_back_rounded),
+                leading: Padding(
+                  padding: const EdgeInsets.only(left: AppSpacing.sm),
+                  child: CakuAppBarAction(
+                    tooltip: 'Kembali ke daftar',
+                    onPressed: _closeDetail,
+                    icon: Icons.arrow_back_rounded,
+                  ),
                 ),
               )
             : CakuAppBar(

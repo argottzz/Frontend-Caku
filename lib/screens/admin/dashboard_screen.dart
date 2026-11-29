@@ -77,12 +77,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         title: 'Dashboard',
         showBack: Navigator.of(context).canPop(),
         actions: [
-          IconButton(
+          CakuAppBarAction(
             tooltip: 'Profil',
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
             ),
-            icon: const Icon(Icons.person_outline_rounded, size: 22),
+            icon: Icons.person_outline_rounded,
           ),
         ],
       ),
@@ -353,7 +353,9 @@ class _DashboardSummaryTabState extends State<DashboardSummaryTab> {
                 child: CircularProgressIndicator(
                   strokeWidth: 2.4,
                   color: AppColors.forest,
-                  value: controller.isLoading ? null : controller.value.clamp(0.0, 1.0),
+                  value: controller.isLoading
+                      ? null
+                      : controller.value.clamp(0.0, 1.0),
                 ),
               ),
             ),

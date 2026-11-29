@@ -130,10 +130,10 @@ class _RentalsScreenState extends State<RentalsScreen> {
               quantity: CartScope.of(context).totalQuantity,
               onTap: _openCart,
             ),
-          IconButton(
+          CakuAppBarAction(
             tooltip: 'Profil',
             onPressed: _openProfile,
-            icon: const Icon(Icons.person_outline_rounded, size: 22),
+            icon: Icons.person_outline_rounded,
           ),
         ],
       ),

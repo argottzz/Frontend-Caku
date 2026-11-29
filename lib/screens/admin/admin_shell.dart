@@ -14,7 +14,6 @@ class AdminShell extends StatefulWidget {
 
 class _AdminShellState extends State<AdminShell> {
   static const int _dashboardIndex = 0;
-  static const int _itemsIndex = 1;
 
   int _index = _dashboardIndex;
 
@@ -37,7 +36,6 @@ class _AdminShellState extends State<AdminShell> {
       bottomNavigationBar: CakuBottomNav(
         selectedIndex: _index,
         onDestinationSelected: _select,
-        featuredIndex: _itemsIndex,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
