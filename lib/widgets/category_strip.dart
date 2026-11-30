@@ -183,15 +183,15 @@ extension CategoryIconDataX on Category {
     final byName = categoryIconFor(nama);
     // Prioritaskan ikon yang dipilih admin (icon_name); gunakan pencocokan
     // kata kunci hanya sebagai fallback untuk kategori lama tanpa ikon.
-    final icon = iconName != 'grid_view'
-        ? iconDataForName(iconName)
-        : (byName == Icons.inventory_2_outlined
-            ? iconDataForName(iconName)
-            : byName);
-    return CategoryIconData(
-      icon: icon,
-      label: categoryShortLabel(nama),
-    );
+    final IconData icon;
+    if (iconName != 'grid_view') {
+      icon = iconDataForName(iconName);
+    } else if (byName != Icons.inventory_2_outlined) {
+      icon = byName;
+    } else {
+      icon = iconDataForName(iconName);
+    }
+    return CategoryIconData(icon: icon, label: categoryShortLabel(nama));
   }
 }
 
