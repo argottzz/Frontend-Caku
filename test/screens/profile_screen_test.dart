@@ -154,9 +154,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.widgetWithText(FilledButton, 'Keluar'));
-    // TokenStorage memakai timeout 3 detik per operasi saat plugin penyimpanan
-    // tidak tersedia di lingkungan tes, jadi waktu palsu perlu dimajukan agar
-    // logout() selesai dan navigasi berjalan.
+
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(seconds: 1));
     }

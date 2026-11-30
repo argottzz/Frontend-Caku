@@ -31,9 +31,6 @@ abstract final class AppColors {
   static const Color textPrimary = Color(0xFF172622);
   static const Color textSecondary = Color(0xFF657772);
 
-  /// Teks keterangan sekunder di atas kartu. textSecondary terlalu pudar untuk
-  /// ukuran 12px di latar surface, jadi keterangan (stok, denda, harga asli)
-  /// memakai nada ini agar tetap terbaca tanpa mengalahkan judul barang.
   static const Color textBody = Color(0xFF3D4F4A);
   static const Color textOnDark = white;
   static const Color textOnOrange = white;

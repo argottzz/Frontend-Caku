@@ -495,7 +495,6 @@ class _ImageSourceFieldState extends State<ImageSourceField> {
   }
 }
 
-
 void showImagePreview(BuildContext context, ImageProvider imageProvider) {
   showDialog<void>(
     context: context,
