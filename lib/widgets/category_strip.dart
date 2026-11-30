@@ -39,21 +39,16 @@ class CategoryStrip extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Tampilkan 5,5 item per layar agar item ke-6 mengintip sebagai
-        // isyarat bahwa daftar bisa digeser.
+
         final tileWidth = constraints.maxWidth / 5.5;
-        // Tinggi dipatok ke isi ubin: chip 44 + jarak 8 + label dua baris 11px.
-        // Sebelumnya 104px, menyisakan ruang kosong di atas strip sehingga tepi
-        // atasnya tidak sejajar dengan kolom pencarian di atasnya.
+
         const stripHeight = 44.0 + AppSpacing.sm + 28.0;
 
         return SizedBox(
           height: stripHeight,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            // Padding dipakai apa adanya di kedua ujung. Menambah ruang ekstra
-            // di kanan membuat ubin terakhir berhenti jauh dari tepi, sehingga
-            // jarak kanan tidak lagi sama dengan jarak kiri saat digeser habis.
+
             padding: padding,
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
@@ -173,16 +168,10 @@ class CategoryIconData {
 }
 
 extension CategoryIconDataX on Category {
-  /// Ikon dan sebutan pendek untuk chip filter.
-  ///
-  /// Ikon yang tersimpan dari admin hanya dipakai bila nama kategori tidak
-  /// cocok dengan kata kunci mana pun. Contoh nyata: "Perlengkapan Listrik"
-  /// tersimpan dengan `icon_name = fire` sehingga tampil sebagai nyala api;
-  /// nama kategori lebih dapat dipercaya, jadi hasilnya ikon petir.
+
   CategoryIconData get iconData {
     final byName = categoryIconFor(nama);
-    // Prioritaskan ikon yang dipilih admin (icon_name); gunakan pencocokan
-    // kata kunci hanya sebagai fallback untuk kategori lama tanpa ikon.
+
     final IconData icon;
     if (iconName != 'grid_view') {
       icon = iconDataForName(iconName);

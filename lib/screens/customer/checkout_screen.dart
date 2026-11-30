@@ -614,7 +614,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 }
 
-
 class _PaymentMethodTab extends StatelessWidget {
   const _PaymentMethodTab({
     required this.label,

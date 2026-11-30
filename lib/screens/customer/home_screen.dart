@@ -542,7 +542,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-
 class _BannerCarousel extends StatelessWidget {
   const _BannerCarousel({
     required this.controller,

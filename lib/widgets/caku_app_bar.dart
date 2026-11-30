@@ -28,8 +28,6 @@ class CakuAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onCartTap;
   final int cartBadge;
 
-  /// Judul rata kiri, bukan tengah. Dipakai layar yang judulnya perlu
-  /// sejajar dengan konten di bawah, misalnya "Kelola barang".
   final bool alignStart;
 
   @override
@@ -102,16 +100,13 @@ class CakuAppBar extends StatelessWidget implements PreferredSizeWidget {
       ...?actions,
       if (onCartTap != null) CartButton(quantity: cartBadge, onTap: onCartTap!),
     ];
-    // Jarak antar tombol disamakan dengan jarak tombol aksi di header beranda,
-    // supaya deretan ikon tidak pernah menempel satu sama lain.
+
     return [
       for (final item in items) ...[item, const SizedBox(width: AppSpacing.sm)],
     ];
   }
 }
 
-/// Tombol ikon app bar dengan frame bulat putih, mengikuti gaya tombol aksi
-/// di header beranda supaya ikon tetap kontras di atas latar halaman.
 class CakuAppBarAction extends StatelessWidget {
   const CakuAppBarAction({
     super.key,
@@ -120,7 +115,6 @@ class CakuAppBarAction extends StatelessWidget {
     required this.onPressed,
   });
 
-  /// Diameter frame, sama untuk semua tombol pojok atas di aplikasi.
   static const double size = 44;
 
   final IconData icon;
@@ -142,9 +136,6 @@ class CakuAppBarAction extends StatelessWidget {
   }
 }
 
-/// Gaya lingkaran putih berbingkai tipis yang dipakai setiap tombol di pojok
-/// atas layar. Ditaruh di satu tempat agar tombol kembali, keranjang, dan ikon
-/// lain tidak pernah berbeda ukuran atau ketebalan bingkai.
 final ButtonStyle appBarCircleButtonStyle = IconButton.styleFrom(
   backgroundColor: AppColors.white,
   foregroundColor: AppColors.forest,
@@ -152,9 +143,6 @@ final ButtonStyle appBarCircleButtonStyle = IconButton.styleFrom(
   shape: const CircleBorder(),
 );
 
-/// Tombol lingkaran putih untuk tombol di luar app bar, misalnya yang
-/// ditumpuk di atas foto header. Ukuran dan bingkainya sama dengan
-/// [CakuAppBarAction] supaya setiap tombol pojok atas terlihat identik.
 class CakuCircleButton extends StatelessWidget {
   const CakuCircleButton({
     super.key,

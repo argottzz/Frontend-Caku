@@ -401,8 +401,7 @@ class _AdminItemCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
-                // Stok adalah angka yang paling sering dicek admin, jadi ia
-                // tampil sebagai badge berwarna, bukan menyatu di baris teks.
+
                 Wrap(
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,

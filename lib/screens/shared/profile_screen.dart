@@ -290,10 +290,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (!confirmed || !context.mounted) return;
     await AuthScope.read(context).logout();
     if (!context.mounted) return;
-    // Halaman masuk/daftar mengganti rute akar dengan shell (lihat
-    // login_screen.dart), sehingga RootGate tidak lagi ada di pohon widget dan
-    // tidak bisa mengarahkan setelah sesi berakhir. Karena itu navigasi ke
-    // onboarding dilakukan di sini.
+
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const OnboardingScreen()),
       (route) => false,
@@ -369,9 +366,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final auth = AuthScope.of(context);
     final user = auth.user;
     if (user == null) {
-      // Status tanpa pengguna muncul di dua keadaan: sesi kedaluwarsa (401)
-      // atau tepat setelah pengguna menekan Keluar. Pada kasus kedua _logout
-      // sudah menyiapkan navigasi, jadi cukup tampilkan status mengalihkan.
+
       if (!auth.sessionExpired) {
         return const Scaffold(
           backgroundColor: AppColors.background,

@@ -28,9 +28,7 @@ class CakuSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final value = controller?.text ?? '';
-    // Latar halaman dan kolom isian sama-sama putih kehijauan, jadi kolom tanpa
-    // penanda terlihat menyatu dengan latarnya. Bayangan tipis di luar kolom
-    // membuat batasnya terbaca tanpa menambah garis tebal di dalam.
+
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.md),
